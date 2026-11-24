@@ -6,10 +6,16 @@ class PlantsPage extends StatelessWidget {
     required this.plantas,
     required this.onOpenPlant,
     required this.onAddPlant,
+    required this.catalogoController,
+    required this.onCultivarCatalogo,
+    required this.onOpenCatalogo,
   });
   final List<Planta> plantas;
   final ValueChanged<Planta> onOpenPlant;
   final VoidCallback onAddPlant;
+  final CatalogoController catalogoController;
+  final CultivarCatalogo onCultivarCatalogo;
+  final AbrirFichaCatalogo onOpenCatalogo;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +51,11 @@ class PlantsPage extends StatelessWidget {
           const SizedBox(height: 13),
         ],
         for (final planta in plantas) ...[
-          _PlantGridCard(planta: planta, onTap: () => onOpenPlant(planta)),
+          _PlantGridCard(
+            planta: planta,
+            catalogoController: catalogoController,
+            onTap: () => onOpenPlant(planta),
+          ),
           const SizedBox(height: 13),
         ],
         _AddPlantCard(onTap: onAddPlant),
@@ -55,7 +65,11 @@ class PlantsPage extends StatelessWidget {
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 13),
-        const _WishlistRow(),
+        ListaDesejosCatalogo(
+          controller: catalogoController,
+          onCultivar: onCultivarCatalogo,
+          onOpen: onOpenCatalogo,
+        ),
       ],
     );
   }
@@ -63,12 +77,26 @@ class PlantsPage extends StatelessWidget {
 
 /// Card de exibição da planta cadastrada na listagem.
 class _PlantGridCard extends StatelessWidget {
-  const _PlantGridCard({required this.planta, required this.onTap});
+  const _PlantGridCard({
+    required this.planta,
+    required this.catalogoController,
+    required this.onTap,
+  });
   final Planta planta;
+  final CatalogoController catalogoController;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    HortalicaCatalogo? catalogado;
+    for (final item in catalogoController.catalogoExibido) {
+      if (item.nome == planta.apelido ||
+          item.nomeCientifico == planta.especie.nomeCientifico) {
+        catalogado = item;
+        break;
+      }
+    }
+
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(24),
@@ -80,15 +108,11 @@ class _PlantGridCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
+              CatalogImage(
+                imageUrl: catalogado?.imageUrl,
                 height: 186,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE6EFE0),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Center(
-                  child: _PlantArtwork(size: 172, potColor: _peach),
-                ),
+                iconSize: 96,
+                borderRadius: 18,
               ),
               const SizedBox(height: 14),
               Row(
@@ -110,6 +134,40 @@ class _PlantGridCard extends StatelessWidget {
                 '${_diasDeCultivo(planta)} dias de cultivo',
                 style: TextStyle(color: Color(0xFF78847C), fontSize: 12),
               ),
+              if (catalogado != null) ...[
+                const SizedBox(height: 10),
+                DropdownButtonFormField<FaseCrescimento>(
+                  initialValue: catalogoController.fase(catalogado.id),
+                  decoration: const InputDecoration(
+                    labelText: 'Fase de crescimento',
+                    isDense: true,
+                    border: OutlineInputBorder(),
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: FaseCrescimento.semeadura,
+                      child: Text('Semeadura'),
+                    ),
+                    DropdownMenuItem(
+                      value: FaseCrescimento.vegetativo,
+                      child: Text('Vegetativo'),
+                    ),
+                    DropdownMenuItem(
+                      value: FaseCrescimento.floracao,
+                      child: Text('Floração'),
+                    ),
+                    DropdownMenuItem(
+                      value: FaseCrescimento.frutificacao,
+                      child: Text('Frutificação'),
+                    ),
+                  ],
+                  onChanged: (fase) {
+                    if (fase != null) {
+                      catalogoController.marcarFase(catalogado!.id, fase);
+                    }
+                  },
+                ),
+              ],
             ],
           ),
         ),
@@ -133,7 +191,7 @@ class _HealthPill extends StatelessWidget {
       switch (estado) {
         EstadoPlanta.cadastrada => 'Cadastrada',
         EstadoPlanta.saudavel => 'Saudável',
-        EstadoPlanta.precisaDeCuidado => 'Precisa de cuidado',
+        EstadoPlanta.precisaDeCuidado => 'Precisa ser regada',
         EstadoPlanta.emDiagnostico => 'Em diagnóstico',
         EstadoPlanta.comDeficiencia => 'Com deficiência',
         EstadoPlanta.emRecuperacao => 'Em recuperação',
@@ -240,43 +298,5 @@ class _AddPlantCard extends StatelessWidget {
 }
 
 /// Item da lista de desejos (Wishlist) para futuras plantas
-class _WishlistRow extends StatelessWidget {
-  const _WishlistRow();
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(13),
-    decoration: BoxDecoration(
-      color: const Color(0xFFFFF2EB),
-      borderRadius: BorderRadius.circular(19),
-    ),
-    child: const Row(
-      children: [
-        SizedBox(
-          width: 63,
-          height: 63,
-          child: _PlantArtwork(size: 62, potColor: _coral),
-        ),
-        SizedBox(width: 11),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Tomate-cereja',
-                style: TextStyle(fontWeight: FontWeight.w800),
-              ),
-              SizedBox(height: 3),
-              Text(
-                'Boa escolha para começar',
-                style: TextStyle(fontSize: 12, color: Color(0xFF7C7772)),
-              ),
-            ],
-          ),
-        ),
-        Icon(Icons.bookmark_border_rounded, color: _coral),
-      ],
-    ),
-  );
-}
 
 /// Página de Guia de Cuidados com dicas e boas práticas de jardinagem.

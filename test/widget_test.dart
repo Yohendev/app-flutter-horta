@@ -4,6 +4,74 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:horta/main.dart';
 
 void main() {
+  testWidgets('mostra mensagem quando a pesquisa não encontra hortaliça', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const HortaApp());
+
+    await tester.scrollUntilVisible(
+      find.text('O que cultivar'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(find.byType(TextField).last, 'banana-de-fogo');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nenhuma hortaliça encontrada.'), findsOneWidget);
+  });
+
+  testWidgets('pesquisa hortaliças pelo nome', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const HortaApp());
+
+    await tester.scrollUntilVisible(
+      find.text('O que cultivar'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(find.byType(TextField).last, 'cenoura');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cenoura'), findsWidgets);
+    expect(find.text('Alface'), findsNothing);
+  });
+
+  testWidgets('favorita no catálogo e move da lista de desejos', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const HortaApp());
+
+    await tester.scrollUntilVisible(
+      find.text('O que cultivar'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Manjericão').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Ocimum basilicum'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Adicionar à lista de desejos').last);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Remover da lista de desejos'), findsOneWidget);
+
+    await tester.tap(find.text('Adicionar ao cultivo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Já está em minhas plantas'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Plantas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Manjericão'), findsOneWidget);
+  });
+
   testWidgets('shows the garden dashboard', (tester) async {
     await tester.pumpWidget(const HortaApp());
 
@@ -18,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Próximo cuidado'), findsOneWidget);
-    expect(find.text('Hora de regar'), findsOneWidget);
+    expect(find.text('Precisa ser regada'), findsWidgets);
   });
 
   testWidgets('shows the same watering state on both screens', (tester) async {
@@ -27,15 +95,15 @@ void main() {
     await tester.pumpWidget(const HortaApp());
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
-    expect(find.text('Rega concluída'), findsOneWidget);
+    expect(find.text('Planta regada'), findsWidgets);
 
     await tester.tap(find.text('Alface crespa'));
     await tester.pumpAndSettle();
-    expect(find.text('Regada por hoje'), findsOneWidget);
+    expect(find.text('Planta regada'), findsWidgets);
 
-    await tester.tap(find.text('Cuidado concluído'));
+    await tester.tap(find.text('Planta regada').first);
     await tester.pumpAndSettle();
-    expect(find.text('Hora de regar'), findsOneWidget);
+    expect(find.text('Precisa ser regada'), findsWidgets);
   });
 
   testWidgets('renders the simulated scan result', (tester) async {
@@ -64,7 +132,7 @@ void main() {
 
     await tocar(find.byType(Switch));
     await tocar(find.text('Alface crespa'));
-    expect(find.text('Precisa de cuidado'), findsOneWidget);
+    expect(find.text('Precisa ser regada'), findsWidgets);
     await tocar(find.byIcon(Icons.arrow_back_rounded));
     await tocar(find.byTooltip('Concluir cuidado de luz'));
     await tocar(find.text('Alface crespa'));
@@ -98,7 +166,7 @@ void main() {
     await tocar(find.text('Adicionar planta'));
     await tester.enterText(find.byType(TextFormField).first, 'Hortelã');
     await tocar(find.text('Adicionar'));
-    expect(find.text('Hortelã'), findsOneWidget);
+    expect(find.text('Hortelã'), findsWidgets);
     expect(scanner, findsOneWidget);
     await tocar(find.text('Plantas'));
     expect(find.text('Hortelã'), findsOneWidget);
@@ -126,7 +194,7 @@ void main() {
     await tocar('Adicionar');
     expect(find.text('Alface crespa'), findsOneWidget);
     await tocar('Início');
-    expect(find.text('Manjericão'), findsOneWidget);
+    expect(find.text('Manjericão'), findsWidgets);
     await tocar('Plantas');
     await tocar('Alface crespa');
     await tester.tap(find.byIcon(Icons.arrow_back_rounded));

@@ -11,6 +11,16 @@ Este projeto faz parte de um Projeto Integrador e reúne interface mobile, model
 - Registrar a conclusão de cuidados de rega e luz.
 - Consultar detalhes, histórico de estado e informações da planta.
 - Acompanhar uma lista de plantas desejadas.
+- Explorar um catálogo de hortaliças com filtros por ambiente de cultivo.
+- Categorizar até 10 hortaliças da página inicial por folhas, raízes, frutos e ervas.
+- Favoritar espécies e enviar ou atualizar itens na lista de desejos.
+- Abrir fichas completas com luminosidade, temperatura, colheita e dicas de solo.
+- Mover hortaliças da lista de desejos para o cultivo.
+- Preparar a fase de crescimento das plantas do catálogo.
+- Pesquisar hortaliças pelo nome no catálogo local e em resultados online restritos a espécies cultiváveis.
+- Utilizar a API Growstuff para buscar hortaliças agrícolas, fotos e dados de cultivo.
+- Informar claramente quando a planta precisa de rega ou já foi regada.
+- Exibir uma mensagem clara quando uma pesquisa não encontra hortaliças.
 - Consultar um guia com orientações de cuidado.
 - Simular o escaneamento de uma folha e o diagnóstico de possíveis deficiências.
 - Registrar tratamentos e reavaliar plantas em recuperação.
@@ -66,6 +76,12 @@ lib/
 ├── modelos_horta.dart        # Entidades e regras do domínio
 ├── diagnostico_saude.dart    # Controle do diagnóstico de saúde
 ├── scanner_page.dart         # Implementação complementar do scanner
+├── data/
+│   └── catalogo_hortalicas.dart # Dados das espécies disponíveis
+├── controllers/
+│   └── catalogo_controller.dart  # Favoritos, desejos e fases
+├── widgets/
+│   └── catalogo_widgets.dart     # Cards, filtros e ficha da hortaliça
 ├── app/
 │   └── horta_app.dart        # Widget raiz e configuração da aplicação
 ├── shell/

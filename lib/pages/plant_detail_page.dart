@@ -6,10 +6,12 @@ class PlantDetailPage extends StatefulWidget {
     required this.planta,
     required this.rega,
     required this.onWaterChanged,
+    required this.catalogoController,
   });
   final Planta planta;
   final TarefaCuidado rega;
   final ValueChanged<bool> onWaterChanged;
+  final CatalogoController catalogoController;
   @override
   State<PlantDetailPage> createState() => _PlantDetailPageState();
 }
@@ -19,7 +21,9 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
   bool get _watered => widget.rega.status == StatusTarefa.concluida;
 
   void _setWatered() {
-    setState(() => widget.onWaterChanged(!_watered));
+    final novoEstado = !_watered;
+    widget.onWaterChanged(novoEstado);
+    if (mounted) setState(() {});
   }
 
   Future<void> _arquivar() async {
@@ -207,7 +211,7 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _watered ? 'Regada por hoje' : 'Hora de regar',
+                        _watered ? 'Planta regada' : 'Precisa ser regada',
                         style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 2),
@@ -240,7 +244,7 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
               _watered ? Icons.check_rounded : Icons.water_drop_outlined,
             ),
             label: Text(
-              _watered ? 'Cuidado concluído' : 'Marcar como regada',
+              _watered ? 'Planta regada' : 'Marcar como regada',
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),

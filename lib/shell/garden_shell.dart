@@ -11,6 +11,7 @@ class GardenShell extends StatefulWidget {
 
 class _GardenShellState extends State<GardenShell> {
   int _currentIndex = 0;
+  final CatalogoController _catalogoController = CatalogoController();
   late final _jardineiro = Jardineiro(
     nome: 'Júlia Martins',
     email: 'julia@example.com',
@@ -22,6 +23,12 @@ class _GardenShellState extends State<GardenShell> {
     nome: 'Possível falta de nitrogênio',
     sintomas: 'As folhas inferiores parecem mais claras que o normal.',
   );
+
+  @override
+  void dispose() {
+    _catalogoController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -58,6 +65,7 @@ class _GardenShellState extends State<GardenShell> {
       dataPlantio: DateTime(agora.year, agora.month, agora.day - 12),
       especie: alface,
     );
+    _catalogoController.marcarEmCultivo('alface');
   }
 
   void _plantar({
@@ -84,13 +92,40 @@ class _GardenShellState extends State<GardenShell> {
     setState(() => _plantar(dataPlantio: DateTime.now(), especie: especie));
   }
 
-  void _atualizarCuidado(TarefaCuidado tarefa, bool concluida) {
+  void _adicionarCatalogo(HortalicaCatalogo hortalica) {
+    if (_catalogoController.estaEmCultivo(hortalica.id)) return;
+    final especie = EspeciePlanta(
+      nomePopular: hortalica.nome,
+      nomeCientifico: hortalica.nomeCientifico,
+    );
     setState(() {
-      if (concluida) {
-        tarefa.concluir(DateTime.now());
-      } else {
-        tarefa.reabrir();
-      }
+      _plantar(dataPlantio: DateTime.now(), especie: especie);
+      _catalogoController.marcarEmCultivo(hortalica.id);
+    });
+  }
+
+  Future<void> _abrirFichaCatalogo(HortalicaCatalogo hortalica) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => FichaHortalicaPage(
+          hortalica: hortalica,
+          controller: _catalogoController,
+          onCultivar: _adicionarCatalogo,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  void _atualizarCuidado(TarefaCuidado tarefa, bool concluida) {
+    if (concluida) {
+      tarefa.concluir(DateTime.now());
+    } else {
+      tarefa.reabrir();
+    }
+    if (!mounted) return;
+    setState(() {
+      _plantaEmDestaque = tarefa.planta;
     });
   }
 
@@ -124,10 +159,20 @@ class _GardenShellState extends State<GardenShell> {
           planta: planta,
           rega: rega,
           onWaterChanged: (concluida) => _atualizarCuidado(rega, concluida),
+          catalogoController: _catalogoController,
         ),
       ),
     );
-    if (mounted) setState(() {});
+    if (mounted) {
+      for (final item in _catalogoController.catalogoExibido) {
+        if ((item.nome == planta.apelido ||
+                item.nomeCientifico == planta.especie.nomeCientifico) &&
+            planta.estado == EstadoPlanta.arquivada) {
+          _catalogoController.arquivarCultivo(item.id);
+        }
+      }
+      setState(() {});
+    }
   }
 
   Widget _inicioComPlanta(Planta planta) {
@@ -144,6 +189,8 @@ class _GardenShellState extends State<GardenShell> {
       luzConcluida: luz.status == StatusTarefa.concluida,
       onLight: () =>
           _atualizarCuidado(luz, luz.status == StatusTarefa.pendente),
+      catalogoController: _catalogoController,
+      onOpenCatalog: _abrirFichaCatalogo,
     );
   }
 
@@ -157,23 +204,29 @@ class _GardenShellState extends State<GardenShell> {
       if (planta != null)
         _inicioComPlanta(planta)
       else
-        Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('Nenhuma planta no cultivo ativo.'),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: _adicionarPlanta,
-                child: const Text('Adicionar planta'),
-              ),
-            ],
-          ),
+        ListView(
+          padding: const EdgeInsets.fromLTRB(22, 20, 22, 110),
+          children: [
+            const Text('Nenhuma planta no cultivo ativo.'),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: _adicionarPlanta,
+              child: const Text('Adicionar planta'),
+            ),
+            const SizedBox(height: 28),
+            SecaoCatalogoHortalicas(
+              controller: _catalogoController,
+              onOpen: _abrirFichaCatalogo,
+            ),
+          ],
         ),
       PlantsPage(
         plantas: plantas,
         onOpenPlant: _openPlant,
         onAddPlant: _adicionarPlanta,
+        catalogoController: _catalogoController,
+        onCultivarCatalogo: _adicionarCatalogo,
+        onOpenCatalogo: _abrirFichaCatalogo,
       ),
       CareGuidePage(especie: _especieGuia),
       ProfilePage(jardineiro: _jardineiro, plantasAtivas: plantas.length),

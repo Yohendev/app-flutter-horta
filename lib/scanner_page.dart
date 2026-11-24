@@ -355,7 +355,8 @@ class _ScannerPageState extends State<ScannerPage> {
                     ControladorDiagnosticoUC07.avisoAgronomico,
                     style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
                   ),
-                  if (_diagnosticoAtual!.status == StatusDiagnostico.falhou) ...[
+                  if (_diagnosticoAtual!.status ==
+                      StatusDiagnostico.falhou) ...[
                     const SizedBox(height: 10),
                     FilledButton(
                       onPressed: _capturarEAnalisar,

@@ -11,6 +11,8 @@ class HomePage extends StatelessWidget {
     required this.onWater,
     required this.luzConcluida,
     required this.onLight,
+    required this.catalogoController,
+    required this.onOpenCatalog,
   });
 
   final Planta planta;
@@ -21,6 +23,8 @@ class HomePage extends StatelessWidget {
   final VoidCallback onWater;
   final bool luzConcluida;
   final VoidCallback onLight;
+  final CatalogoController catalogoController;
+  final AbrirFichaCatalogo onOpenCatalog;
 
   @override
   Widget build(BuildContext context) {
@@ -89,14 +93,14 @@ class HomePage extends StatelessWidget {
                 done: watered,
                 icon: Icons.water_drop_outlined,
                 iconColor: const Color(0xFF5BA9D8),
-                title: watered ? 'Rega concluída' : 'Regar ${planta.apelido}',
+                title: watered ? 'Planta regada' : 'Precisa ser regada',
                 subtitle: watered
                     ? 'Tudo certo por hoje'
                     : 'Solo levemente seco',
                 trailing: Switch.adaptive(
                   value: watered,
                   activeThumbColor: _sage,
-                  onChanged: (_) => onWater(),
+                  onChanged: (valor) => onWater(),
                 ),
               ),
 
@@ -121,6 +125,11 @@ class HomePage extends StatelessWidget {
               // ATALHO PARA ESCANEAMENTO
               const SizedBox(height: 25),
               _ScanCallout(onTap: onScan),
+              const SizedBox(height: 28),
+              SecaoCatalogoHortalicas(
+                controller: catalogoController,
+                onOpen: onOpenCatalog,
+              ),
             ]),
           ),
         ),
