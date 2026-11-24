@@ -1,17 +1,162 @@
-# horta
+# Horta
 
-A new Flutter project.
+Aplicativo Flutter desenvolvido para auxiliar pessoas no cuidado de hortas domésticas. O projeto permite acompanhar plantas, organizar tarefas de cultivo, consultar orientações e simular o diagnóstico da saúde das folhas.
 
-## Getting Started
+Este projeto faz parte de um Projeto Integrador e reúne interface mobile, modelagem UML, regras de domínio e testes automatizados.
 
-This project is a starting point for a Flutter application.
+## Principais funcionalidades
 
-A few resources to get you started if this is your first Flutter project:
+- Visualizar o painel da horta.
+- Cadastrar e acompanhar plantas.
+- Registrar a conclusão de cuidados de rega e luz.
+- Consultar detalhes, histórico de estado e informações da planta.
+- Acompanhar uma lista de plantas desejadas.
+- Consultar um guia com orientações de cuidado.
+- Simular o escaneamento de uma folha e o diagnóstico de possíveis deficiências.
+- Registrar tratamentos e reavaliar plantas em recuperação.
+- Arquivar plantas que não fazem mais parte do cultivo ativo.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Status do projeto
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+As telas, navegação, estados das plantas e o fluxo demonstrativo de diagnóstico estão implementados.
+
+Recursos que ainda são simulações ou estão preparados para integração futura:
+
+- Câmera física.
+- Serviço externo de inteligência artificial.
+- Persistência em banco de dados.
+- Notificações locais.
+- Sincronização em nuvem.
+- Enquanto o aplicativo estiver aberto, os dados são mantidos em memória.
+
+## Tecnologias utilizadas
+
+- Flutter
+- Dart
+- Material 3
+- Testes de widget com `flutter_test`
+- `camera` e `image_picker` como dependências preparadas para recursos de câmera
+- PlantUML, usado nos diagramas de documentação
+
+## Interface
+
+O aplicativo possui uma identidade visual botânica própria:
+
+- Verde sálvia: `#97BA7F`
+- Amarelo suave: `#FFE04E`
+- Coral: `#F9998D`
+- Pêssego: `#F6A882`
+- Texto principal: `#23352B`
+- Fundo: `#F8F8F3`
+
+As principais áreas são:
+
+1. **Início** — saudação, situação da horta e cuidados do dia.
+2. **Plantas** — cadastro, busca visual e acompanhamento das plantas.
+3. **Guia** — dicas de rega, luz e nutrição.
+4. **Perfil** — informações do jardineiro e dados do cultivo.
+5. **Detalhes da planta** — estado de saúde, cuidados e informações específicas.
+6. **Scanner** — simulação do diagnóstico por imagem.
+
+## Estrutura do projeto
+
+```text
+lib/
+├── main.dart                 # Inicialização do aplicativo
+├── modelos_horta.dart        # Entidades e regras do domínio
+├── diagnostico_saude.dart    # Controle do diagnóstico de saúde
+├── scanner_page.dart         # Implementação complementar do scanner
+├── app/
+│   └── horta_app.dart        # Widget raiz e configuração da aplicação
+├── shell/
+│   ├── garden_shell.dart     # Estrutura principal e navegação
+│   └── garden_navigation.dart
+└── pages/
+    ├── home_page.dart
+    ├── plants_page.dart
+    ├── care_profile_pages.dart
+    ├── plant_detail_page.dart
+    └── scanner_page.dart
+```
+
+Cada camada tem uma responsabilidade principal:
+
+- `app` configura o aplicativo e o tema.
+- `shell` controla a navegação entre as telas.
+- `pages` contém as telas exibidas ao usuário.
+- `modelos_horta.dart` concentra o domínio do cultivo.
+- `diagnostico_saude.dart` concentra a lógica de diagnóstico.
+- `test` verifica o comportamento das regras e dos widgets.
+
+## Como executar
+
+### Pré-requisitos
+
+- Flutter instalado e configurado.
+- Google Chrome para execução no navegador.
+- Android Studio e SDK Android para executar no Android.
+- Visual Studio com **Desktop development with C++** para executar no Windows.
+
+### Instalação
+
+Na pasta do projeto, execute:
+
+```powershell
+flutter pub get
+flutter run -d chrome
+```
+
+Para Windows Desktop:
+
+```powershell
+flutter run -d windows
+```
+
+Para Android:
+
+```powershell
+flutter run
+```
+
+Também é possível escolher o dispositivo exibido por:
+
+```powershell
+flutter devices
+```
+
+## Testes
+
+Execute todos os testes automatizados:
+
+```powershell
+flutter test
+```
+
+Verifique problemas de análise estática:
+
+```powershell
+flutter analyze
+```
+
+Os testes cobrem regras de cultivo, diagnósticos, cadastro de plantas, cuidados, tratamentos, reavaliação e navegação entre telas.
+
+## Arquitetura e modelagem
+
+O projeto utiliza uma organização em camadas de forma simples:
+
+- **Apresentação:** widgets e telas Flutter.
+- **Aplicação:** navegação e ações disponíveis ao usuário.
+- **Domínio:** jardineiro, horta, planta, tarefa, diagnóstico e espécies.
+- **Infraestrutura futura:** câmera, banco de dados, notificações e inteligência artificial.
+
+A documentação técnica está disponível em:
+
+- [Relatório do Projeto Integrador](RELATORIO_PROJETO_INTEGRADOR.md)
+- [Documentação dos diagramas](docs/README.md)
+- [Casos de uso](Diagramas/01-casos-de-uso.md)
+- [Caso de uso crítico de diagnóstico](Diagramas/02-caso-de-uso-critico.md)
+- [Diagrama de classes](Diagramas/03-diagrama-de-classes.md)
+- [Diagrama de sequência](Diagramas/04-diagrama-de-sequencia.md)
+- [Diagrama de estados](Diagramas/05-diagrama-de-estados.md)
+- [Estrutura de componentes do código](Diagramas/06-diagrama-de-componentes-codigo.md)
+

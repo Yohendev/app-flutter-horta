@@ -10,3 +10,10 @@ Consulte a documentação completa no arquivo raiz:
 - [04 - Diagrama de Sequência (Integração com IA)](../Diagramas/04-diagrama-de-sequencia.md)
 - [05 - Diagrama de Estados (Entidade Planta)](../Diagramas/05-diagrama-de-estados.md)
 - [06 - Diagrama Estrutural do Código Flutter (Widgets e Telas)](../Diagramas/06-diagrama-de-componentes-codigo.md)
+
+### Organização da interface em `lib`
+- `main.dart`: inicialização do aplicativo e declarações compartilhadas.
+- `app/`: tema raiz e configuração principal.
+- `shell/`: navegação principal da aplicação.
+- `pages/`: telas do aplicativo.
+- `widgets/`: reservada para componentes visuais reutilizáveis.
