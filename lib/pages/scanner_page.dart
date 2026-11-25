@@ -102,18 +102,104 @@ class _ScannerPageState extends State<ScannerPage> {
   );
 }
 
-class _ScannerView extends StatelessWidget {
+class _ScannerView extends StatefulWidget {
   const _ScannerView({required this.onScan});
   final VoidCallback onScan;
 
   @override
+  State<_ScannerView> createState() => _ScannerViewState();
+}
+
+class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver {
+  CameraController? _controller;
+  bool _cameraPronta = false;
+  bool _flashLigado = false;
+  String? _erroCamera;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _inicializarCamera();
+  }
+
+  Future<void> _inicializarCamera() async {
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isEmpty) {
+        if (mounted) setState(() => _erroCamera = 'Nenhuma câmera encontrada');
+        return;
+      }
+
+      final cameraTraseira = cameras.firstWhere(
+        (c) => c.lensDirection == CameraLensDirection.back,
+        orElse: () => cameras.first,
+      );
+
+      final controller = CameraController(
+        cameraTraseira,
+        ResolutionPreset.high,
+        enableAudio: false,
+      );
+
+      await controller.initialize();
+      if (!mounted) {
+        await controller.dispose();
+        return;
+      }
+
+      setState(() {
+        _controller = controller;
+        _cameraPronta = true;
+      });
+    } on CameraException catch (e) {
+      if (mounted) {
+        setState(() => _erroCamera = 'Permissão negada ou erro na câmera (${e.code})');
+      }
+    }
+  }
+
+  Future<void> _alternarFlash() async {
+    final controller = _controller;
+    if (controller == null || !_cameraPronta) return;
+
+    final novoModo = _flashLigado ? FlashMode.off : FlashMode.torch;
+    try {
+      await controller.setFlashMode(novoModo);
+      setState(() => _flashLigado = !_flashLigado);
+    } catch (_) {}
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) return;
+
+    if (state == AppLifecycleState.inactive) {
+      controller.dispose();
+    } else if (state == AppLifecycleState.resumed) {
+      _inicializarCamera();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Stack(
     children: [
-      Positioned.fill(child: CustomPaint(painter: _CameraBackdropPainter())),
+      Positioned.fill(child: _buildCameraFeed()),
       Positioned(
         top: 12,
         left: 18,
-        child: _ScannerCircle(icon: Icons.arrow_back_rounded, onTap: () => Navigator.pop(context)),
+        child: _ScannerCircle(
+          icon: Icons.arrow_back_rounded,
+          onTap: () => Navigator.pop(context),
+        ),
       ),
       const Positioned(
         top: 21,
@@ -128,7 +214,10 @@ class _ScannerView extends StatelessWidget {
       Positioned(
         top: 12,
         right: 18,
-        child: _ScannerCircle(icon: Icons.flash_on_outlined, onTap: () {}),
+        child: _ScannerCircle(
+          icon: _flashLigado ? Icons.flash_on_rounded : Icons.flash_off_rounded,
+          onTap: _alternarFlash,
+        ),
       ),
       Center(
         child: Column(
@@ -141,14 +230,16 @@ class _ScannerView extends StatelessWidget {
                 border: Border.all(color: _yellow, width: 2.5),
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: const Center(
-                child: _PlantArtwork(size: 235, potColor: Color(0xFFB16E4F)),
-              ),
             ),
             const SizedBox(height: 17),
             const Text(
               'Enquadre uma folha para analisar',
-              style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                shadows: [Shadow(blurRadius: 6, color: Colors.black54)],
+              ),
             ),
           ],
         ),
@@ -161,12 +252,16 @@ class _ScannerView extends StatelessWidget {
           children: [
             const Text(
               'Aponte para uma folha com boa iluminação',
-              style: TextStyle(color: Colors.white70, fontSize: 12),
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 12,
+                shadows: [Shadow(blurRadius: 6, color: Colors.black54)],
+              ),
             ),
             const SizedBox(height: 17),
             GestureDetector(
               key: const ValueKey('scan-leaf'),
-              onTap: onScan,
+              onTap: widget.onScan,
               child: Container(
                 width: 72,
                 height: 72,
@@ -185,6 +280,45 @@ class _ScannerView extends StatelessWidget {
       ),
     ],
   );
+
+  Widget _buildCameraFeed() {
+    if (_erroCamera != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          CustomPaint(painter: _CameraBackdropPainter()),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 400),
+              child: Text(
+                _erroCamera!,
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    final controller = _controller;
+    if (!_cameraPronta || controller == null) {
+      return const ColoredBox(
+        color: Color(0xFF163125),
+        child: Center(child: CircularProgressIndicator(color: Colors.white)),
+      );
+    }
+
+    return ClipRect(
+      child: FittedBox(
+        fit: BoxFit.cover,
+        child: SizedBox(
+          width: controller.value.previewSize!.height,
+          height: controller.value.previewSize!.width,
+          child: CameraPreview(controller),
+        ),
+      ),
+    );
+  }
 }
 
 class _ScannerCircle extends StatelessWidget {

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-
+import 'package:camera/camera.dart';
 import 'controllers/catalogo_controller.dart';
 import 'data/catalogo_hortalicas.dart';
 import 'modelos_horta.dart';
 import 'widgets/catalogo_widgets.dart';
+
 
 part 'app/horta_app.dart';
 part 'shell/garden_shell.dart';
