@@ -72,35 +72,42 @@ As principais áreas são:
 
 ```text
 lib/
-├── main.dart                 # Inicialização do aplicativo
+├── main.dart                 # Inicialização do aplicativo e registro de partes
 ├── modelos_horta.dart        # Entidades e regras do domínio
-├── diagnostico_saude.dart    # Controle do diagnóstico de saúde
-├── scanner_page.dart         # Implementação complementar do scanner
-├── data/
-│   └── catalogo_hortalicas.dart # Dados das espécies disponíveis
-├── controllers/
-│   └── catalogo_controller.dart  # Favoritos, desejos e fases
-├── widgets/
-│   └── catalogo_widgets.dart     # Cards, filtros e ficha da hortaliça
+├── diagnostico_saude.dart    # Controle do diagnóstico de saúde (UC-07)
 ├── app/
-│   └── horta_app.dart        # Widget raiz e configuração da aplicação
+│   └── horta_app.dart        # Widget raiz e configuração do tema
 ├── shell/
-│   ├── garden_shell.dart     # Estrutura principal e navegação
-│   └── garden_navigation.dart
-└── pages/
-    ├── home_page.dart
-    ├── plants_page.dart
-    ├── care_profile_pages.dart
-    ├── plant_detail_page.dart
-    └── scanner_page.dart
+│   ├── garden_shell.dart     # Estrutura principal e navegação com abas
+│   └── garden_navigation.dart # Barra inferior com entalhe anatômico
+├── pages/
+│   ├── home_page.dart        # Painel inicial e tarefas diárias
+│   ├── plants_page.dart      # Lista de cultivo ativo e lista de desejos
+│   ├── plant_detail_page.dart # Ficha da planta em cultivo e ações de rega
+│   ├── care_guide_page.dart  # Guias de cuidados e dicas práticas
+│   ├── profile_page.dart     # Perfil e preferências do jardineiro
+│   ├── scanner_page.dart     # Simulação do escaneamento e diagnóstico
+│   └── ficha_hortalica_page.dart # Detalhes da hortaliça no catálogo
+├── widgets/
+│   ├── common_widgets.dart   # Componentes e ilustrações vetoriais compartilhadas
+│   ├── catalog_image.dart    # Carregador de fotos com tratamento de estados
+│   └── catalogo_widgets.dart # Seção de catálogo, filtros e wishlist
+├── controllers/
+│   └── catalogo_controller.dart # Gerenciamento de estado do catálogo
+└── data/
+    ├── catalogo_hortalicas.dart # Dados locais das espécies disponíveis
+    └── catalogo_api_service.dart # Integração externa com Growstuff / Wikimedia
 ```
 
 Cada camada tem uma responsabilidade principal:
 
-- `app` configura o aplicativo e o tema.
-- `shell` controla a navegação entre as telas.
-- `pages` contém as telas exibidas ao usuário.
-- `modelos_horta.dart` concentra o domínio do cultivo.
+- `app` configura o aplicativo e o tema global.
+- `shell` gerencia a navegação e a orquestração entre abas.
+- `pages` contém as telas modulares do aplicativo (uma por arquivo).
+- `widgets` reúne os componentes visuais reutilizáveis e ilustrações.
+- `controllers` gerencia o estado reativo da aplicação.
+- `data` provê os repositórios locais e serviços de integração de dados.
+- `modelos_horta.dart` concentra o modelo de domínio do cultivo.
 - `diagnostico_saude.dart` concentra a lógica de diagnóstico.
 - `test` verifica o comportamento das regras e dos widgets.
 

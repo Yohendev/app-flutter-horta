@@ -1,5 +1,6 @@
 part of '../main.dart';
 
+/// Tela de detalhes completos de uma planta específica no cultivo.
 class PlantDetailPage extends StatefulWidget {
   const PlantDetailPage({
     super.key,
@@ -8,21 +9,21 @@ class PlantDetailPage extends StatefulWidget {
     required this.onWaterChanged,
     required this.catalogoController,
   });
+
   final Planta planta;
   final TarefaCuidado rega;
   final ValueChanged<bool> onWaterChanged;
   final CatalogoController catalogoController;
+
   @override
   State<PlantDetailPage> createState() => _PlantDetailPageState();
 }
 
-// É a tela de detalhes completos de uma planta específica (neste caso, demonstrando a Alface crespa / Lactuca sativa).
 class _PlantDetailPageState extends State<PlantDetailPage> {
   bool get _watered => widget.rega.status == StatusTarefa.concluida;
 
   void _setWatered() {
-    final novoEstado = !_watered;
-    widget.onWaterChanged(novoEstado);
+    widget.onWaterChanged(!_watered);
     if (mounted) setState(() {});
   }
 
@@ -33,14 +34,8 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
         title: const Text('Arquivar planta?'),
         content: const Text('A planta será removida do cultivo ativo.'),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Arquivar'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Arquivar')),
         ],
       ),
     );
@@ -63,15 +58,10 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
           onChanged: (valor) => descricao = valor,
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
           FilledButton(
             onPressed: () {
-              if (descricao.trim().isNotEmpty) {
-                Navigator.pop(context, descricao);
-              }
+              if (descricao.trim().isNotEmpty) Navigator.pop(context, descricao);
             },
             child: const Text('Registrar'),
           ),
@@ -101,10 +91,7 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
                   tooltip: 'Opções da planta',
                   onSelected: (acao) => acao(),
                   itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: _arquivar,
-                      child: const Text('Arquivar planta'),
-                    ),
+                    PopupMenuItem(value: _arquivar, child: const Text('Arquivar planta')),
                   ],
                 ),
             ],
@@ -129,10 +116,7 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
                   children: [
                     Text(
                       widget.planta.apelido,
-                      style: TextStyle(
-                        fontSize: 27,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800),
                     ),
                     if (widget.planta.especie.nomeCientifico.isNotEmpty) ...[
                       const SizedBox(height: 4),
@@ -200,10 +184,7 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
                     color: Color(0xFFE8F2F9),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.water_drop_outlined,
-                    color: Color(0xFF60A9D3),
-                  ),
+                  child: const Icon(Icons.water_drop_outlined, color: Color(0xFF60A9D3)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -219,10 +200,7 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
                         _watered
                             ? 'O solo está recebendo água suficiente.'
                             : 'Toque o solo: ele está quase seco.',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF77847C),
-                        ),
+                        style: const TextStyle(fontSize: 12, color: Color(0xFF77847C)),
                       ),
                     ],
                   ),
@@ -236,13 +214,9 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
             style: FilledButton.styleFrom(
               backgroundColor: _sage,
               minimumSize: const Size.fromHeight(54),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(17),
-              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
             ),
-            icon: Icon(
-              _watered ? Icons.check_rounded : Icons.water_drop_outlined,
-            ),
+            icon: Icon(_watered ? Icons.check_rounded : Icons.water_drop_outlined),
             label: Text(
               _watered ? 'Planta regada' : 'Marcar como regada',
               style: const TextStyle(fontWeight: FontWeight.w800),
@@ -254,7 +228,6 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
   );
 }
 
-// É a tela de detalhes completos de uma planta específica (neste caso, demonstrando a Alface crespa / Lactuca sativa).
 class _PlantMetric extends StatelessWidget {
   const _PlantMetric({
     required this.icon,
@@ -262,10 +235,12 @@ class _PlantMetric extends StatelessWidget {
     required this.value,
     required this.color,
   });
+
   final IconData icon;
   final String label;
   final String value;
   final Color color;
+
   @override
   Widget build(BuildContext context) => Expanded(
     child: Container(
@@ -278,10 +253,7 @@ class _PlantMetric extends StatelessWidget {
         children: [
           Icon(icon, color: color, size: 21),
           const SizedBox(height: 5),
-          Text(
-            label,
-            style: const TextStyle(color: Color(0xFF738078), fontSize: 10),
-          ),
+          Text(label, style: const TextStyle(color: Color(0xFF738078), fontSize: 10)),
           const SizedBox(height: 2),
           Text(
             value,
@@ -294,5 +266,3 @@ class _PlantMetric extends StatelessWidget {
     ),
   );
 }
-
-/// Placeholder temporário para a tela de Scanner/Diagnóstico.

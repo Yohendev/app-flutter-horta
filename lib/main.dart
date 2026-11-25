@@ -8,9 +8,11 @@ import 'widgets/catalogo_widgets.dart';
 part 'app/horta_app.dart';
 part 'shell/garden_shell.dart';
 part 'shell/garden_navigation.dart';
+part 'widgets/common_widgets.dart';
 part 'pages/home_page.dart';
 part 'pages/plants_page.dart';
-part 'pages/care_profile_pages.dart';
+part 'pages/care_guide_page.dart';
+part 'pages/profile_page.dart';
 part 'pages/plant_detail_page.dart';
 part 'pages/scanner_page.dart';
 

@@ -1,5 +1,6 @@
 part of '../main.dart';
 
+/// Página de listagem de plantas em cultivo ativo e lista de desejos.
 class PlantsPage extends StatelessWidget {
   const PlantsPage({
     super.key,
@@ -10,6 +11,7 @@ class PlantsPage extends StatelessWidget {
     required this.onCultivarCatalogo,
     required this.onOpenCatalogo,
   });
+
   final List<Planta> plantas;
   final ValueChanged<Planta> onOpenPlant;
   final VoidCallback onAddPlant;
@@ -75,27 +77,24 @@ class PlantsPage extends StatelessWidget {
   }
 }
 
-/// Card de exibição da planta cadastrada na listagem.
+/// Card de exibição da planta cadastrada na listagem com seletor de fase.
 class _PlantGridCard extends StatelessWidget {
   const _PlantGridCard({
     required this.planta,
     required this.catalogoController,
     required this.onTap,
   });
+
   final Planta planta;
   final CatalogoController catalogoController;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    HortalicaCatalogo? catalogado;
-    for (final item in catalogoController.catalogoExibido) {
-      if (item.nome == planta.apelido ||
-          item.nomeCientifico == planta.especie.nomeCientifico) {
-        catalogado = item;
-        break;
-      }
-    }
+    final catalogado = catalogoController.catalogoExibido.cast<HortalicaCatalogo?>().firstWhere(
+      (item) => item?.nome == planta.apelido || item?.nomeCientifico == planta.especie.nomeCientifico,
+      orElse: () => null,
+    );
 
     return Material(
       color: Colors.white,
@@ -120,10 +119,7 @@ class _PlantGridCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       planta.apelido,
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                     ),
                   ),
                   _HealthPill(estado: planta.estado),
@@ -132,7 +128,7 @@ class _PlantGridCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 '${_diasDeCultivo(planta)} dias de cultivo',
-                style: TextStyle(color: Color(0xFF78847C), fontSize: 12),
+                style: const TextStyle(color: Color(0xFF78847C), fontSize: 12),
               ),
               if (catalogado != null) ...[
                 const SizedBox(height: 10),
@@ -144,26 +140,14 @@ class _PlantGridCard extends StatelessWidget {
                     border: OutlineInputBorder(),
                   ),
                   items: const [
-                    DropdownMenuItem(
-                      value: FaseCrescimento.semeadura,
-                      child: Text('Semeadura'),
-                    ),
-                    DropdownMenuItem(
-                      value: FaseCrescimento.vegetativo,
-                      child: Text('Vegetativo'),
-                    ),
-                    DropdownMenuItem(
-                      value: FaseCrescimento.floracao,
-                      child: Text('Floração'),
-                    ),
-                    DropdownMenuItem(
-                      value: FaseCrescimento.frutificacao,
-                      child: Text('Frutificação'),
-                    ),
+                    DropdownMenuItem(value: FaseCrescimento.semeadura, child: Text('Semeadura')),
+                    DropdownMenuItem(value: FaseCrescimento.vegetativo, child: Text('Vegetativo')),
+                    DropdownMenuItem(value: FaseCrescimento.floracao, child: Text('Floração')),
+                    DropdownMenuItem(value: FaseCrescimento.frutificacao, child: Text('Frutificação')),
                   ],
                   onChanged: (fase) {
                     if (fase != null) {
-                      catalogoController.marcarFase(catalogado!.id, fase);
+                      catalogoController.marcarFase(catalogado.id, fase);
                     }
                   },
                 ),
@@ -176,36 +160,7 @@ class _PlantGridCard extends StatelessWidget {
   }
 }
 
-/// Indicador em formato de pílula para o estado de saúde da planta.
-class _HealthPill extends StatelessWidget {
-  const _HealthPill({required this.estado});
-  final EstadoPlanta estado;
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-    decoration: BoxDecoration(
-      color: const Color(0xFFEAF3E5),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Text(
-      switch (estado) {
-        EstadoPlanta.cadastrada => 'Cadastrada',
-        EstadoPlanta.saudavel => 'Saudável',
-        EstadoPlanta.precisaDeCuidado => 'Precisa ser regada',
-        EstadoPlanta.emDiagnostico => 'Em diagnóstico',
-        EstadoPlanta.comDeficiencia => 'Com deficiência',
-        EstadoPlanta.emRecuperacao => 'Em recuperação',
-        EstadoPlanta.arquivada => 'Arquivada',
-      },
-      style: TextStyle(
-        color: Color(0xFF56834B),
-        fontSize: 11,
-        fontWeight: FontWeight.w800,
-      ),
-    ),
-  );
-}
-
+/// Diálogo modal de cadastro manual de nova planta.
 class _CadastroPlantaDialog extends StatefulWidget {
   const _CadastroPlantaDialog();
 
@@ -219,9 +174,9 @@ class _CadastroPlantaDialogState extends State<_CadastroPlantaDialog> {
   String _nomeCientifico = '';
 
   void _salvar() {
-    final formulario = _formulario.currentState!;
-    if (!formulario.validate()) return;
-    formulario.save();
+    final form = _formulario.currentState!;
+    if (!form.validate()) return;
+    form.save();
     Navigator.pop(
       context,
       EspeciePlanta(nomePopular: _nome, nomeCientifico: _nomeCientifico),
@@ -240,15 +195,11 @@ class _CadastroPlantaDialogState extends State<_CadastroPlantaDialog> {
           TextFormField(
             autofocus: true,
             decoration: const InputDecoration(labelText: 'Nome da planta'),
-            validator: (valor) => (valor ?? '').trim().isEmpty
-                ? 'Informe o nome da planta.'
-                : null,
+            validator: (valor) => (valor ?? '').trim().isEmpty ? 'Informe o nome da planta.' : null,
             onSaved: (valor) => _nome = valor!.trim(),
           ),
           TextFormField(
-            decoration: const InputDecoration(
-              labelText: 'Nome científico (opcional)',
-            ),
+            decoration: const InputDecoration(labelText: 'Nome científico (opcional)'),
             onSaved: (valor) => _nomeCientifico = (valor ?? '').trim(),
             onFieldSubmitted: (_) => _salvar(),
           ),
@@ -256,19 +207,18 @@ class _CadastroPlantaDialogState extends State<_CadastroPlantaDialog> {
       ),
     ),
     actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Cancelar'),
-      ),
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
       FilledButton(onPressed: _salvar, child: const Text('Adicionar')),
     ],
   );
 }
 
-/// Botão em formato de card tracejado para adicionar novas plantas.
+/// Botão tracejado para adicionar novas plantas.
 class _AddPlantCard extends StatelessWidget {
   const _AddPlantCard({required this.onTap});
+
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
@@ -296,7 +246,3 @@ class _AddPlantCard extends StatelessWidget {
     ),
   );
 }
-
-/// Item da lista de desejos (Wishlist) para futuras plantas
-
-/// Página de Guia de Cuidados com dicas e boas práticas de jardinagem.
