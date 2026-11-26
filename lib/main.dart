@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // importanto .env.example
 import 'controllers/catalogo_controller.dart';
 import 'data/catalogo_hortalicas.dart';
 import 'modelos_horta.dart';
@@ -26,4 +27,8 @@ const _peach = Color(0xFFF6A882);
 const _ink = Color(0xFF23352B);
 const _canvas = Color(0xFFF8F8F3);
 
-void main() => runApp(const HortaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env', isOptional: true);
+  runApp(const HortaApp());
+}

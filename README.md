@@ -132,9 +132,13 @@ Cada camada tem uma responsabilidade principal:
 Na pasta do projeto, execute:
 
 ```powershell
+Copy-Item .env.example .env
+# Edite .env e substitua o valor de GEMINI_API_KEY pela sua chave do Google AI Studio.
 flutter pub get
 flutter run -d chrome
 ```
+
+O `.env` é opcional para abrir o aplicativo, mas necessário para o diagnóstico via Gemini. Ele é ignorado pelo Git; não compartilhe nem versione sua chave. Como o Flutter inclui assets no aplicativo compilado, uma chave armazenada no cliente pode ser extraída. Para produção, use um backend para intermediar chamadas à IA.
 
 Para Windows Desktop:
 
