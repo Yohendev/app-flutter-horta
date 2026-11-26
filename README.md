@@ -93,10 +93,16 @@ lib/
 │   ├── catalog_image.dart    # Carregador de fotos com tratamento de estados
 │   └── catalogo_widgets.dart # Seção de catálogo, filtros e wishlist
 ├── controllers/
-│   └── catalogo_controller.dart # Gerenciamento de estado do catálogo
-└── data/
-    ├── catalogo_hortalicas.dart # Dados locais das espécies disponíveis
-    └── catalogo_api_service.dart # Integração externa com Growstuff / Wikimedia
+│   ├── catalogo_controller.dart # Gerenciamento de estado do catálogo
+|   └── diagnostico_controller.dart # Orquestração do fluxo de diagnóstico e análise
+├── data/
+|   ├── catalogo_hortalicas.dart # Dados locais das espécies disponíveis
+|   └── catalogo_api_service.dart # Integração externa com Growstuff / Wikimedia
+|
+└── services/
+    ├── gemini_plant_service.dart    # Integração com a API Gemini para análise de plantas
+    ├── groq_plant_service.dart      # Integração com a API Groq para análise de plantas
+    └── resultado_analise.dart       # Modelo de dados do resultado do diagnóstico 
 ```
 
 Cada camada tem uma responsabilidade principal:
@@ -110,6 +116,7 @@ Cada camada tem uma responsabilidade principal:
 - `modelos_horta.dart` concentra o modelo de domínio do cultivo.
 - `diagnostico_saude.dart` concentra a lógica de diagnóstico.
 - `test` verifica o comportamento das regras e dos widgets.
+- `services` encapsula integrações com serviços externos (como APIs de IA) e os modelos de dados de resposta.
 
 ## Como executar
 
