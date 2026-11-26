@@ -24,6 +24,8 @@ class FichaHortalicaPage extends StatelessWidget {
     return AnimatedBuilder(
       animation: controller,
       builder: (context, _) {
+        final hortalica =
+            controller.hortalicaPorId(this.hortalica.id) ?? this.hortalica;
         final favorito = controller.isFavorito(hortalica.id);
         final emCultivo = controller.estaEmCultivo(hortalica.id);
 
@@ -73,97 +75,7 @@ class FichaHortalicaPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              Text(
-                hortalica.descricao,
-                style: const TextStyle(fontSize: 15, height: 1.45),
-              ),
-              if (hortalica.fonte != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  'Fonte: ${hortalica.fonte}',
-                  style: const TextStyle(
-                    color: Color(0xFF718078),
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 18),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _InfoChip(
-                    icon: Icons.category_outlined,
-                    text: 'Categoria: ${hortalica.categoriaTexto}',
-                  ),
-                  _InfoChip(
-                    icon: Icons.wb_sunny_outlined,
-                    text: hortalica.luminosidade,
-                  ),
-                  _InfoChip(
-                    icon: Icons.thermostat_outlined,
-                    text: hortalica.temperatura,
-                  ),
-                  _InfoChip(
-                    icon: Icons.schedule_outlined,
-                    text: 'Colheita: ${hortalica.tempoColheita}',
-                  ),
-                  _InfoChip(
-                    icon: Icons.trending_up,
-                    text: 'Dificuldade: ${hortalica.dificuldadeTexto}',
-                  ),
-                ],
-              ),
-              const SizedBox(height: 18),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Solo e vaso',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 7),
-                    Text(hortalica.dicasSoloVaso),
-                    if (hortalica.germinacaoDias != null) ...[
-                      const SizedBox(height: 8),
-                      Text('Germinação: ${hortalica.germinacaoDias}'),
-                    ],
-                    if (hortalica.espacamentoCm != null)
-                      Text(
-                        'Espaçamento: ${hortalica.espacamentoCm!.toStringAsFixed(0)} cm',
-                      ),
-                    if (hortalica.alturaCm != null)
-                      Text(
-                        'Altura aproximada: ${hortalica.alturaCm!.toStringAsFixed(0)} cm',
-                      ),
-                    if (hortalica.expansaoCm != null)
-                      Text(
-                        'Expansão aproximada: ${hortalica.expansaoCm!.toStringAsFixed(0)} cm',
-                      ),
-                    if (hortalica.longevidadeDias != null)
-                      Text(
-                        'Vida aproximada: ${hortalica.longevidadeDias} dias',
-                      ),
-                    if (hortalica.mesesSemeadura != null)
-                      Text(
-                        'Meses de semeadura: ${hortalica.mesesSemeadura!.join(', ')}',
-                      ),
-                    if (hortalica.estiloColheita != null)
-                      Text('Forma de colheita: ${hortalica.estiloColheita}'),
-                    if (hortalica.climaIndicacao != null)
-                      Text('Clima indicado: ${hortalica.climaIndicacao}'),
-                  ],
-                ),
-              ),
+              DadosHortalica(hortalica: hortalica),
               const SizedBox(height: 18),
               FilledButton.icon(
                 onPressed: emCultivo ? null : () => onCultivar(hortalica),
@@ -188,6 +100,103 @@ class FichaHortalicaPage extends StatelessWidget {
       },
     );
   }
+}
+
+/// Dados de cultivo compartilhados entre a ficha do catálogo e a planta ativa.
+class DadosHortalica extends StatelessWidget {
+  const DadosHortalica({super.key, required this.hortalica});
+
+  final HortalicaCatalogo hortalica;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        hortalica.descricao,
+        style: const TextStyle(fontSize: 15, height: 1.45),
+      ),
+      if (hortalica.fonte != null) ...[
+        const SizedBox(height: 8),
+        Text(
+          'Fonte: ${hortalica.fonte}',
+          style: const TextStyle(color: Color(0xFF718078), fontSize: 12),
+        ),
+      ],
+      const SizedBox(height: 18),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _InfoChip(
+            icon: Icons.category_outlined,
+            text: 'Categoria: ${hortalica.categoriaTexto}',
+          ),
+          _InfoChip(
+            icon: Icons.wb_sunny_outlined,
+            text: hortalica.luminosidade,
+          ),
+          _InfoChip(
+            icon: Icons.thermostat_outlined,
+            text: hortalica.temperatura,
+          ),
+          _InfoChip(
+            icon: Icons.schedule_outlined,
+            text: 'Colheita: ${hortalica.tempoColheita}',
+          ),
+          _InfoChip(
+            icon: Icons.trending_up,
+            text: 'Dificuldade: ${hortalica.dificuldadeTexto}',
+          ),
+        ],
+      ),
+      const SizedBox(height: 18),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Solo e vaso',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 7),
+            Text(hortalica.dicasSoloVaso),
+            if (hortalica.germinacaoDias != null) ...[
+              const SizedBox(height: 8),
+              Text('Germinação: ${hortalica.germinacaoDias}'),
+            ],
+            if (hortalica.espacamentoCm != null)
+              Text(
+                'Espaçamento: ${hortalica.espacamentoCm!.toStringAsFixed(0)} cm',
+              ),
+            if (hortalica.alturaCm != null)
+              Text(
+                'Altura aproximada: ${hortalica.alturaCm!.toStringAsFixed(0)} cm',
+              ),
+            if (hortalica.expansaoCm != null)
+              Text(
+                'Expansão aproximada: ${hortalica.expansaoCm!.toStringAsFixed(0)} cm',
+              ),
+            if (hortalica.longevidadeDias != null)
+              Text('Vida aproximada: ${hortalica.longevidadeDias} dias'),
+            if (hortalica.mesesSemeadura != null)
+              Text(
+                'Meses de semeadura: ${hortalica.mesesSemeadura!.join(', ')}',
+              ),
+            if (hortalica.estiloColheita != null)
+              Text('Forma de colheita: ${hortalica.estiloColheita}'),
+            if (hortalica.climaIndicacao != null)
+              Text('Clima indicado: ${hortalica.climaIndicacao}'),
+          ],
+        ),
+      ),
+    ],
+  );
 }
 
 class _InfoChip extends StatelessWidget {

@@ -6,7 +6,8 @@ import '../data/catalogo_hortalicas.dart';
 import '../pages/ficha_hortalica_page.dart';
 import 'catalog_image.dart';
 
-export '../pages/ficha_hortalica_page.dart' show FichaHortalicaPage, CultivarCatalogo;
+export '../pages/ficha_hortalica_page.dart'
+    show FichaHortalicaPage, CultivarCatalogo, DadosHortalica;
 export 'catalog_image.dart' show CatalogImage;
 
 typedef AbrirFichaCatalogo = void Function(HortalicaCatalogo hortalica);
@@ -63,10 +64,10 @@ class _SecaoCatalogoHortalicasState extends State<SecaoCatalogoHortalicas> {
         (i) => i.nome.toLowerCase().contains(t) || i.nomeCientifico.toLowerCase().contains(t),
       );
       final ids = <String>{};
-      base = [...locais, ...widget.controller.resultadosBusca]
-          .where((i) => ids.add(i.nome.toLowerCase()))
-          .take(10)
-          .toList();
+      base = [
+        ...locais,
+        ...widget.controller.resultadosBusca,
+      ].where((i) => ids.add(i.id)).take(10).toList();
     }
     return base.where((i) => _filtro.aceita(i)).toList();
   }

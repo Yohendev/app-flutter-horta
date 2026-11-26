@@ -1,12 +1,13 @@
 part of '../main.dart';
 
 /// Página de listagem de plantas em cultivo ativo e lista de desejos.
-class PlantsPage extends StatelessWidget {
+class PlantsPage extends StatefulWidget {
   const PlantsPage({
     super.key,
     required this.plantas,
     required this.onOpenPlant,
-    required this.onAddPlant,
+    required this.onOpenHome,
+    required this.onAddCustomPlant,
     required this.catalogoController,
     required this.onCultivarCatalogo,
     required this.onOpenCatalogo,
@@ -14,13 +15,46 @@ class PlantsPage extends StatelessWidget {
 
   final List<Planta> plantas;
   final ValueChanged<Planta> onOpenPlant;
-  final VoidCallback onAddPlant;
+  final VoidCallback onOpenHome;
+  final VoidCallback onAddCustomPlant;
   final CatalogoController catalogoController;
   final CultivarCatalogo onCultivarCatalogo;
   final AbrirFichaCatalogo onOpenCatalogo;
 
   @override
-  Widget build(BuildContext context) {
+  State<PlantsPage> createState() => _PlantsPageState();
+}
+
+class _PlantsPageState extends State<PlantsPage> {
+  final _busca = TextEditingController();
+
+  @override
+  void dispose() {
+    _busca.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.catalogoController,
+    builder: (context, _) => _buildList(),
+  );
+
+  Widget _buildList() {
+    final consulta = _normalizarNome(_busca.text);
+    final plantas = <(Planta, HortalicaCatalogo?)>[];
+    for (final planta in widget.plantas) {
+      final hortalica = widget.catalogoController.hortalicaPorId(
+        planta.especie.catalogoId,
+      );
+      if (consulta.isEmpty ||
+          _normalizarNome(planta.apelido).contains(consulta) ||
+          _normalizarNome(hortalica?.nome ?? planta.especie.nomePopular)
+              .contains(consulta)) {
+        plantas.add((planta, hortalica));
+      }
+    }
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(22, 20, 22, 110),
       children: [
@@ -35,10 +69,19 @@ class PlantsPage extends StatelessWidget {
         ),
         const SizedBox(height: 23),
         TextField(
-          readOnly: true,
+          controller: _busca,
+          onChanged: (_) => setState(() {}),
+          textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: 'Buscar uma planta',
             prefixIcon: const Icon(Icons.search_rounded),
+            suffixIcon: _busca.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Limpar busca',
+                    onPressed: () => setState(_busca.clear),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
             filled: true,
             fillColor: Colors.white,
             border: OutlineInputBorder(
@@ -48,53 +91,87 @@ class PlantsPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 25),
+        _AddPlantCard(onTap: widget.onOpenHome),
+        TextButton(
+          onPressed: widget.onAddCustomPlant,
+          child: const Text('Cadastrar planta livre'),
+        ),
+        const SizedBox(height: 13),
         if (plantas.isEmpty) ...[
-          const Text('Nenhuma planta no cultivo ativo.'),
-          const SizedBox(height: 13),
-        ],
-        for (final planta in plantas) ...[
-          _PlantGridCard(
-            planta: planta,
-            catalogoController: catalogoController,
-            onTap: () => onOpenPlant(planta),
+          Text(
+            consulta.isEmpty
+                ? 'Nenhuma planta no cultivo ativo.'
+                : 'Nenhuma planta encontrada.',
           ),
           const SizedBox(height: 13),
         ],
-        _AddPlantCard(onTap: onAddPlant),
-        const SizedBox(height: 28),
+        for (final (planta, hortalica) in plantas) ...[
+          _PlantGridCard(
+            key: ValueKey(planta.id),
+            planta: planta,
+            hortalica: hortalica,
+            catalogoController: widget.catalogoController,
+            onTap: () => widget.onOpenPlant(planta),
+          ),
+          const SizedBox(height: 13),
+        ],
+        const SizedBox(height: 15),
         const Text(
           'Na sua lista de desejos',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 13),
         ListaDesejosCatalogo(
-          controller: catalogoController,
-          onCultivar: onCultivarCatalogo,
-          onOpen: onOpenCatalogo,
+          controller: widget.catalogoController,
+          onCultivar: widget.onCultivarCatalogo,
+          onOpen: widget.onOpenCatalogo,
         ),
       ],
     );
   }
 }
 
+const _acentosBusca = {
+  'a': '[àáâãäå]',
+  'e': '[èéêë]',
+  'i': '[ìíîï]',
+  'o': '[òóôõö]',
+  'u': '[ùúûü]',
+  'c': 'ç',
+  'n': 'ñ',
+  'y': '[ýÿ]',
+};
+final _marcasCombinantes = RegExp(r'[\u0300-\u036f]');
+
+String _normalizarNome(String nome) {
+  var normalizado = nome.trim().toLowerCase().replaceAll(
+    _marcasCombinantes,
+    '',
+  );
+  for (final MapEntry(key: letra, value: acentos) in _acentosBusca.entries) {
+    normalizado = normalizado.replaceAll(RegExp(acentos), letra);
+  }
+  return normalizado;
+}
+
 /// Card de exibição da planta cadastrada na listagem com seletor de fase.
 class _PlantGridCard extends StatelessWidget {
   const _PlantGridCard({
+    super.key,
     required this.planta,
+    required this.hortalica,
     required this.catalogoController,
     required this.onTap,
   });
 
   final Planta planta;
+  final HortalicaCatalogo? hortalica;
   final CatalogoController catalogoController;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final catalogado = catalogoController.catalogoExibido.cast<HortalicaCatalogo?>().firstWhere(
-      (item) => item?.nome == planta.apelido || item?.nomeCientifico == planta.especie.nomeCientifico,
-      orElse: () => null,
-    );
+    final catalogoId = hortalica?.id;
 
     return Material(
       color: Colors.white,
@@ -108,7 +185,7 @@ class _PlantGridCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CatalogImage(
-                imageUrl: catalogado?.imageUrl,
+                imageUrl: hortalica?.imageUrl,
                 height: 186,
                 iconSize: 96,
                 borderRadius: 18,
@@ -130,10 +207,10 @@ class _PlantGridCard extends StatelessWidget {
                 '${_diasDeCultivo(planta)} dias de cultivo',
                 style: const TextStyle(color: Color(0xFF78847C), fontSize: 12),
               ),
-              if (catalogado != null) ...[
+              if (catalogoId != null) ...[
                 const SizedBox(height: 10),
                 DropdownButtonFormField<FaseCrescimento>(
-                  initialValue: catalogoController.fase(catalogado.id),
+                  initialValue: catalogoController.fase(catalogoId),
                   decoration: const InputDecoration(
                     labelText: 'Fase de crescimento',
                     isDense: true,
@@ -147,7 +224,7 @@ class _PlantGridCard extends StatelessWidget {
                   ],
                   onChanged: (fase) {
                     if (fase != null) {
-                      catalogoController.marcarFase(catalogado.id, fase);
+                      catalogoController.marcarFase(catalogoId, fase);
                     }
                   },
                 ),
@@ -213,7 +290,7 @@ class _CadastroPlantaDialogState extends State<_CadastroPlantaDialog> {
   );
 }
 
-/// Botão tracejado para adicionar novas plantas.
+/// Atalho para escolher uma hortaliça no catálogo do Início.
 class _AddPlantCard extends StatelessWidget {
   const _AddPlantCard({required this.onTap});
 
@@ -236,9 +313,11 @@ class _AddPlantCard extends StatelessWidget {
           children: [
             Icon(Icons.add_circle_outline_rounded, color: _sage),
             SizedBox(width: 8),
-            Text(
-              'Adicionar outra planta',
-              style: TextStyle(fontWeight: FontWeight.w700, color: _sage),
+            Flexible(
+              child: Text(
+                'Adicionar hortaliça',
+                style: TextStyle(fontWeight: FontWeight.w700, color: _sage),
+              ),
             ),
           ],
         ),

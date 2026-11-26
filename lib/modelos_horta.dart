@@ -198,11 +198,16 @@ class Planta {
 }
 
 class EspeciePlanta {
-  EspeciePlanta({required this.nomePopular, required this.nomeCientifico});
+  EspeciePlanta({
+    required this.nomePopular,
+    required this.nomeCientifico,
+    this.catalogoId,
+  });
 
   final String id = _uuid();
   final String nomePopular;
   final String nomeCientifico;
+  final String? catalogoId;
   final _plantas = <Planta>[];
   final _guias = <GuiaCuidado>{};
   List<Planta> get plantas => List.unmodifiable(_plantas);

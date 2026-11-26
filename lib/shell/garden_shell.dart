@@ -34,10 +34,8 @@ class _GardenShellState extends State<GardenShell> {
   void initState() {
     super.initState();
     final agora = DateTime.now();
-    final alface = EspeciePlanta(
-      nomePopular: 'Alface crespa',
-      nomeCientifico: 'Lactuca sativa',
-    );
+    final hortalica = _catalogoController.hortalicaPorId('alface')!;
+    final alface = _especieDoCatalogo(hortalica);
     _especieGuia = alface;
     alface
       ..recomendarGuia(
@@ -62,20 +60,29 @@ class _GardenShellState extends State<GardenShell> {
         ),
       );
     _plantar(
+      apelido: 'Alface crespa',
       dataPlantio: DateTime(agora.year, agora.month, agora.day - 12),
       especie: alface,
     );
-    _catalogoController.marcarEmCultivo('alface');
+    _catalogoController.marcarEmCultivo(hortalica.id);
   }
 
+  EspeciePlanta _especieDoCatalogo(HortalicaCatalogo hortalica) =>
+      EspeciePlanta(
+        nomePopular: hortalica.nome,
+        nomeCientifico: hortalica.nomeCientifico,
+        catalogoId: hortalica.id,
+      );
+
   void _plantar({
+    String? apelido,
     required DateTime dataPlantio,
     required EspeciePlanta especie,
   }) {
     final agora = DateTime.now();
     _plantaEmDestaque =
         _horta.plantar(
-            apelido: especie.nomePopular,
+            apelido: apelido ?? especie.nomePopular,
             dataPlantio: dataPlantio,
             especie: especie,
           )
@@ -94,12 +101,11 @@ class _GardenShellState extends State<GardenShell> {
 
   void _adicionarCatalogo(HortalicaCatalogo hortalica) {
     if (_catalogoController.estaEmCultivo(hortalica.id)) return;
-    final especie = EspeciePlanta(
-      nomePopular: hortalica.nome,
-      nomeCientifico: hortalica.nomeCientifico,
-    );
     setState(() {
-      _plantar(dataPlantio: DateTime.now(), especie: especie);
+      _plantar(
+        dataPlantio: DateTime.now(),
+        especie: _especieDoCatalogo(hortalica),
+      );
       _catalogoController.marcarEmCultivo(hortalica.id);
     });
   }
@@ -155,25 +161,29 @@ class _GardenShellState extends State<GardenShell> {
     );
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => PlantDetailPage(
-          planta: planta,
-          rega: rega,
-          onWaterChanged: (concluida) => _atualizarCuidado(rega, concluida),
-          catalogoController: _catalogoController,
+        builder: (_) => ListenableBuilder(
+          listenable: _catalogoController,
+          builder: (_, _) => PlantDetailPage(
+            planta: planta,
+            rega: rega,
+            onWaterChanged: (concluida) => _atualizarCuidado(rega, concluida),
+            hortalica: _catalogoController.hortalicaPorId(
+              planta.especie.catalogoId,
+            ),
+          ),
         ),
       ),
     );
     if (mounted) {
-      for (final item in _catalogoController.catalogoExibido) {
-        if ((item.nome == planta.apelido ||
-                item.nomeCientifico == planta.especie.nomeCientifico) &&
-            planta.estado == EstadoPlanta.arquivada) {
-          _catalogoController.arquivarCultivo(item.id);
-        }
+      final catalogoId = planta.especie.catalogoId;
+      if (catalogoId != null && planta.estado == EstadoPlanta.arquivada) {
+        _catalogoController.arquivarCultivo(catalogoId);
       }
       setState(() {});
     }
   }
+
+  void _selecionarAba(int index) => setState(() => _currentIndex = index);
 
   Widget _inicioComPlanta(Planta planta) {
     final rega = planta.tarefas.firstWhere((t) => t.tipo == TipoCuidado.rega);
@@ -182,7 +192,7 @@ class _GardenShellState extends State<GardenShell> {
       planta: planta,
       watered: rega.status == StatusTarefa.concluida,
       onOpenPlant: () => _openPlant(planta),
-      onOpenPlants: () => setState(() => _currentIndex = 1),
+      onOpenPlants: () => _selecionarAba(1),
       onScan: () => _openScanner(planta),
       onWater: () =>
           _atualizarCuidado(rega, rega.status == StatusTarefa.pendente),
@@ -223,7 +233,8 @@ class _GardenShellState extends State<GardenShell> {
       PlantsPage(
         plantas: plantas,
         onOpenPlant: _openPlant,
-        onAddPlant: _adicionarPlanta,
+        onOpenHome: () => _selecionarAba(0),
+        onAddCustomPlant: _adicionarPlanta,
         catalogoController: _catalogoController,
         onCultivarCatalogo: _adicionarCatalogo,
         onOpenCatalogo: _abrirFichaCatalogo,
@@ -249,7 +260,7 @@ class _GardenShellState extends State<GardenShell> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: _GardenNavigation(
         selectedIndex: _currentIndex,
-        onSelected: (index) => setState(() => _currentIndex = index),
+        onSelected: _selecionarAba,
       ),
     );
   }

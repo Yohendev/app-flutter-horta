@@ -66,7 +66,18 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 28),
               _SectionHeader(title: 'Meu cultivo', action: 'Ver tudo', onAction: onOpenPlants),
               const SizedBox(height: 14),
-              _PlantOverviewCard(planta: planta, onTap: onOpenPlant),
+              ListenableBuilder(
+                listenable: catalogoController,
+                builder: (_, _) => _PlantOverviewCard(
+                  planta: planta,
+                  hortalica: catalogoController.hortalicaPorId(
+                    planta.especie.catalogoId,
+                  ),
+                  watered: watered,
+                  luzConcluida: luzConcluida,
+                  onTap: onOpenPlant,
+                ),
+              ),
               const SizedBox(height: 25),
               _SectionHeader(title: 'Cuidados de hoje', action: 'Calendário', onAction: () {}),
               const SizedBox(height: 13),
@@ -75,7 +86,7 @@ class HomePage extends StatelessWidget {
                 icon: Icons.water_drop_outlined,
                 iconColor: const Color(0xFF5BA9D8),
                 title: watered ? 'Planta regada' : 'Precisa ser regada',
-                subtitle: watered ? 'Tudo certo por hoje' : 'Solo levemente seco',
+                subtitle: watered ? 'Rega registrada' : 'Rega pendente',
                 trailing: Switch.adaptive(
                   value: watered,
                   activeThumbColor: _sage,
@@ -88,7 +99,9 @@ class HomePage extends StatelessWidget {
                 icon: Icons.wb_sunny_outlined,
                 iconColor: const Color(0xFFE8AC31),
                 title: 'Checar a luz',
-                subtitle: 'Deixe receber sol da manhã',
+                subtitle: luzConcluida
+                    ? 'Cuidado concluído'
+                    : 'Cuidado pendente',
                 trailing: IconButton(
                   tooltip: luzConcluida ? 'Reabrir cuidado de luz' : 'Concluir cuidado de luz',
                   onPressed: onLight,
@@ -151,9 +164,18 @@ class _WelcomeCard extends StatelessWidget {
 
 /// Card de resumo da planta ativa na Home.
 class _PlantOverviewCard extends StatelessWidget {
-  const _PlantOverviewCard({required this.planta, required this.onTap});
+  const _PlantOverviewCard({
+    required this.planta,
+    required this.hortalica,
+    required this.watered,
+    required this.luzConcluida,
+    required this.onTap,
+  });
 
   final Planta planta;
+  final HortalicaCatalogo? hortalica;
+  final bool watered;
+  final bool luzConcluida;
   final VoidCallback onTap;
 
   @override
@@ -167,14 +189,14 @@ class _PlantOverviewCard extends StatelessWidget {
         padding: const EdgeInsets.all(13),
         child: Row(
           children: [
-            Container(
+            SizedBox(
               width: 87,
-              height: 94,
-              decoration: BoxDecoration(
-                color: const Color(0xFFE8F0E0),
-                borderRadius: BorderRadius.circular(17),
+              child: CatalogImage(
+                imageUrl: hortalica?.imageUrl,
+                height: 94,
+                iconSize: 38,
+                borderRadius: 17,
               ),
-              child: const _PlantArtwork(size: 82, potColor: _peach),
             ),
             const SizedBox(width: 15),
             Expanded(
@@ -191,11 +213,18 @@ class _PlantOverviewCard extends StatelessWidget {
                     style: const TextStyle(color: Color(0xFF77847B), fontSize: 12),
                   ),
                   const SizedBox(height: 13),
-                  const Row(
+                  Wrap(
+                    spacing: 7,
+                    runSpacing: 4,
                     children: [
-                      _TinyTag(icon: Icons.water_drop_outlined, text: 'Bem regada'),
-                      SizedBox(width: 7),
-                      _TinyTag(icon: Icons.wb_sunny_outlined, text: 'Sol'),
+                      _TinyTag(
+                        icon: Icons.water_drop_outlined,
+                        text: watered ? 'Rega registrada' : 'Rega pendente',
+                      ),
+                      _TinyTag(
+                        icon: Icons.wb_sunny_outlined,
+                        text: luzConcluida ? 'Luz conferida' : 'Checar a luz',
+                      ),
                     ],
                   ),
                 ],

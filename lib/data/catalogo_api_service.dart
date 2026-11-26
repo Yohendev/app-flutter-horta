@@ -62,6 +62,8 @@ class CatalogoApiService {
     if (openfarm is Map<String, dynamic>) {
       openfarmAttributes = openfarm['attributes'] as Map<String, dynamic>?;
     }
+    final nomeCientifico = (openfarmAttributes?['binomial_name'] as String?)
+        ?.trim();
     final altura = openfarmAttributes?['height'];
     final expansao = openfarmAttributes?['spread'];
 
@@ -117,11 +119,9 @@ class CatalogoApiService {
         .toList();
 
     return item.copyWith(
-      nomePopular:
-          ((openfarmAttributes?['name'] as String?) ?? item.nomePopular),
-      nomeCientifico:
-          (openfarmAttributes?['binomial_name'] as String?) ??
-          item.nomeCientifico,
+      nomeCientifico: nomeCientifico != null && nomeCientifico.isNotEmpty
+          ? nomeCientifico
+          : item.nomeCientifico,
       descricao: descricao != null && descricao.isNotEmpty
           ? descricao
           : item.descricao,
@@ -178,77 +178,23 @@ class CatalogoApiService {
     if (consulta.isEmpty) return const [];
     if (_cache.containsKey(consulta)) return _cache[consulta]!;
 
-    final aliases = _slugsIngles.entries
-        .where(
-          (entry) =>
-              entry.key.contains(consulta) || entry.value.contains(consulta),
-        )
-        .map((entry) => entry.value)
-        .toList();
-    if (aliases.isEmpty) {
-      return const [];
-    }
+    final correspondencias = catalogoHortalicas.where(
+      (item) =>
+          item.id.contains(consulta) ||
+          (_slugsIngles[item.id]?.contains(consulta) ?? false),
+    );
 
     final encontrados = <HortalicaCatalogo>[];
-    for (final slug in aliases.take(10)) {
+    for (final item in correspondencias.take(10)) {
       try {
-        final local = _criarItemRemoto(slug);
-        final carregado = await _carregarCultivo(local);
+        final carregado = await _carregarCultivo(item);
         if (carregado == null || !_validaComoHortalica(carregado)) continue;
         encontrados.add(carregado);
       } catch (_) {}
-      if (encontrados.length >= 10) break;
     }
 
     _cache[consulta] = encontrados;
     return encontrados;
-  }
-
-  HortalicaCatalogo _criarItemRemoto(String slug) {
-    final nome = slug
-        .split('-')
-        .map(
-          (parte) => parte.isEmpty
-              ? parte
-              : parte[0].toUpperCase() + parte.substring(1),
-        )
-        .join(' ');
-    return HortalicaCatalogo(
-      id: 'grow:$slug',
-      nomePopular: nome,
-      nomeCientifico: '',
-      descricao: 'Hortaliça obtida no catálogo Growstuff.',
-      categoria: _categoriaGrowstuff(nome),
-      dificuldade: NivelDificuldade.medio,
-      ambientes: const [AmbienteCultivo.indoor, AmbienteCultivo.externo],
-      luminosidade: 'Informação não disponível.',
-      temperatura: 'Varia conforme o clima.',
-      tempoColheita: 'Informação não disponível.',
-      dicasSoloVaso: 'Consulte as orientações do cultivo.',
-    );
-  }
-
-  CategoriaHortalica _categoriaGrowstuff(String nome) {
-    final texto = nome.toLowerCase();
-    if (texto.contains('carrot') ||
-        texto.contains('beet') ||
-        texto.contains('radish') ||
-        texto.contains('turnip')) {
-      return CategoriaHortalica.raizes;
-    }
-    if (texto.contains('basil') ||
-        texto.contains('mint') ||
-        texto.contains('chive') ||
-        texto.contains('herb')) {
-      return CategoriaHortalica.ervas;
-    }
-    if (texto.contains('tomato') ||
-        texto.contains('cucumber') ||
-        texto.contains('strawberry') ||
-        texto.contains('pepper')) {
-      return CategoriaHortalica.frutos;
-    }
-    return CategoriaHortalica.folhas;
   }
 
   bool _validaComoHortalica(HortalicaCatalogo item) {
