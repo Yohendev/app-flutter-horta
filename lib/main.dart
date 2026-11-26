@@ -4,6 +4,8 @@ import 'controllers/catalogo_controller.dart';
 import 'data/catalogo_hortalicas.dart';
 import 'modelos_horta.dart';
 import 'widgets/catalogo_widgets.dart';
+import 'services/gemini_plant_service.dart';
+import 'controllers/diagnostico_controller.dart';
 
 
 part 'app/horta_app.dart';

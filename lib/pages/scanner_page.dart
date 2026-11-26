@@ -1,49 +1,115 @@
 part of '../main.dart';
 
-/// Tela de simulação e diagnóstico visual por escaneamento de folha.
+/// Tela de diagnóstico visual por escaneamento de folha.
 class ScannerPage extends StatefulWidget {
   const ScannerPage({
     super.key,
     required this.planta,
     required this.deficiencia,
+    this.doencasArtigos = const [],
   });
 
   final Planta planta;
   final Deficiencia deficiencia;
+  final List<String> doencasArtigos;
 
   @override
   State<ScannerPage> createState() => _ScannerPageState();
 }
 
 class _ScannerPageState extends State<ScannerPage> {
+  final GeminiPlantService _geminiService = GeminiPlantService();
+  final DiagnosticoController _diagnosticoController = DiagnosticoController();
+
+  Future<XFile?> Function()? _capturarFotoCallback;
   Diagnostico? _diagnostico;
-  bool _selecionandoResultado = false;
+  bool _analisando = false;
 
   Future<void> _scan() async {
-    if (_diagnostico != null || _selecionandoResultado || !widget.planta.podeEscanear) {
+    if (_diagnostico != null || _analisando || !widget.planta.podeEscanear) {
       return;
     }
-    _selecionandoResultado = true;
+
+    if (_capturarFotoCallback == null) {
+      await _executarDiagnosticoSimulado();
+      return;
+    }
+
+    setState(() => _analisando = true);
+
+    try {
+      final XFile? foto = await _capturarFotoCallback!.call();
+      if (!mounted) return;
+      if (foto == null) {
+        setState(() => _analisando = false);
+        await _executarDiagnosticoSimulado();
+        return;
+      }
+
+      final listaDoencas = widget.doencasArtigos.isNotEmpty
+          ? widget.doencasArtigos
+          : [widget.deficiencia.nome];
+
+      final resultadoIA = await _geminiService.analisarPlanta(
+        foto,
+        listaDoencas,
+      );
+
+      if (!mounted) return;
+
+      final decisao = _diagnosticoController.avaliarResultado(
+        resultadoIA,
+        listaDoencas,
+      );
+
+      switch (decisao.acao) {
+        case AcaoDiagnostico.abrirPopupDoenca:
+          await _mostrarPopupDoencaReconhecida(
+            decisao.doencaCorrespondente!,
+            foto.path,
+          );
+          break;
+
+        case AcaoDiagnostico.pedirNovaFoto:
+          await _mostrarDialogoNovaFoto(decisao.mensagem);
+          break;
+
+        case AcaoDiagnostico.avisoNaoReconhecida:
+          await _mostrarAvisoNaoReconhecida(decisao.mensagem);
+          break;
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Erro ao analisar a foto: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _analisando = false);
+      }
+    }
+  }
+
+  Future<void> _executarDiagnosticoSimulado() async {
     final reavaliacao = widget.planta.estado == EstadoPlanta.emRecuperacao;
     final resultado = reavaliacao
         ? await showDialog<bool>(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (dialogContext) => AlertDialog(
               title: const Text('Resultado da reavaliação simulada'),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.pop(context, false),
+                  onPressed: () => Navigator.pop(dialogContext, false),
                   child: const Text('Sem deficiência'),
                 ),
                 TextButton(
-                  onPressed: () => Navigator.pop(context, true),
+                  onPressed: () => Navigator.pop(dialogContext, true),
                   child: const Text('Deficiência persiste'),
                 ),
               ],
             ),
           )
         : true;
-    _selecionandoResultado = false;
 
     if (!mounted || resultado == null || !widget.planta.podeEscanear) return;
 
@@ -76,7 +142,92 @@ class _ScannerPageState extends State<ScannerPage> {
       StatusDiagnostico.concluido,
       resultado ? 'Análise concluída agora' : 'Sem deficiência na reavaliação simulada',
     );
-    setState(() {});
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _mostrarPopupDoencaReconhecida(
+    String nomeDoenca,
+    String caminhoFoto,
+  ) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(nomeDoenca),
+        content: const Text(
+          'Doença reconhecida de acordo com os artigos listados no app.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Tirar outra foto'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              _confirmarDiagnosticoNoEstado(nomeDoenca, caminhoFoto);
+            },
+            child: const Text('Ver diagnóstico'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmarDiagnosticoNoEstado(String nomeDoenca, String caminhoFoto) {
+    final agora = DateTime.now();
+    final diagnostico = widget.planta.iniciarDiagnostico(
+      realizadoEm: agora,
+      uri: caminhoFoto,
+      capturadaEm: agora,
+    );
+
+    diagnostico.adicionarAchado(
+      confianca: 0.85,
+      severidade: Severidade.leve,
+      recomendacao:
+          'Consulte o artigo de "$nomeDoenca" para o manejo completo.\n'
+          'Remova folhas muito comprometidas e evite molhar a folhagem.',
+      deficiencia: widget.deficiencia,
+    );
+
+    diagnostico.finalizar(
+      StatusDiagnostico.concluido,
+      'Doença reconhecida: $nomeDoenca',
+    );
+
+    setState(() => _diagnostico = diagnostico);
+  }
+
+  Future<void> _mostrarDialogoNovaFoto(String mensagem) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Tirar foto novamente'),
+        content: Text(mensagem),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Tentar novamente'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _mostrarAvisoNaoReconhecida(String mensagem) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Doença não reconhecida'),
+        content: Text(mensagem),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Entendi'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -85,7 +236,11 @@ class _ScannerPageState extends State<ScannerPage> {
     body: SafeArea(
       child: switch (_diagnostico) {
         final d? when d.status == StatusDiagnostico.emAnalise =>
-          const Center(child: CircularProgressIndicator(semanticsLabel: 'Analisando folha')),
+          const Center(
+            child: CircularProgressIndicator(
+              semanticsLabel: 'Analisando folha',
+            ),
+          ),
         final d? when d.achados.isEmpty => Center(
           child: FilledButton(
             onPressed: () => Navigator.pop(context),
@@ -96,15 +251,39 @@ class _ScannerPageState extends State<ScannerPage> {
           diagnostico: d,
           onClose: () => Navigator.pop(context),
         ),
-        null => _ScannerView(onScan: _scan),
+        null => Stack(
+          children: [
+            _ScannerView(
+              onScan: _scan,
+              onRegisterCapture: (callback) {
+                _capturarFotoCallback = callback;
+              },
+            ),
+            if (_analisando)
+              const ColoredBox(
+                color: Color(0x88000000),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    semanticsLabel: 'Analisando folha',
+                  ),
+                ),
+              ),
+          ],
+        ),
       },
     ),
   );
 }
 
 class _ScannerView extends StatefulWidget {
-  const _ScannerView({required this.onScan});
+  const _ScannerView({
+    required this.onScan,
+    required this.onRegisterCapture,
+  });
+
   final VoidCallback onScan;
+  final void Function(Future<XFile?> Function() captureFn) onRegisterCapture;
 
   @override
   State<_ScannerView> createState() => _ScannerViewState();
@@ -120,6 +299,7 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.onRegisterCapture(_tirarFoto);
     _inicializarCamera();
   }
 
@@ -159,6 +339,21 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
     }
   }
 
+  Future<XFile?> _tirarFoto() async {
+    final controller = _controller;
+    if (controller == null || !_cameraPronta || !controller.value.isInitialized) {
+      return null;
+    }
+    if (controller.value.isTakingPicture) {
+      return null;
+    }
+    try {
+      return await controller.takePicture();
+    } on CameraException {
+      return null;
+    }
+  }
+
   Future<void> _alternarFlash() async {
     final controller = _controller;
     if (controller == null || !_cameraPronta) return;
@@ -173,9 +368,11 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final controller = _controller;
-    if (controller == null || !controller.value.isInitialized) return;
+    if (controller == null) return;
 
-    if (state == AppLifecycleState.inactive) {
+    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      _cameraPronta = false;
+      _controller = null;
       controller.dispose();
     } else if (state == AppLifecycleState.resumed) {
       _inicializarCamera();
@@ -185,7 +382,9 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _cameraPronta = false;
     _controller?.dispose();
+    _controller = null;
     super.dispose();
   }
 
