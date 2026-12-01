@@ -1,0 +1,105 @@
+{
+  "name": "Frutas",
+  "icon": "spa",
+  "problems": [
+    {
+      "title": "Podridão apical / Fundo preto",
+      "summary": "A ponta oposta ao cabinho escurece e afunda.",
+      "article": {
+        "id": "podrid-o-apical-fundo-preto",
+        "title": "Podridão apical / Fundo preto",
+        "summary": "A ponta oposta ao cabinho escurece e afunda.",
+        "category": "Diagnóstico · Frutas",
+        "minutesRead": 2,
+        "icon": "fruit",
+        "tip": "Regas consistentes são mais úteis do que adicionar cálcio sem avaliar o solo.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Uma área escura, firme ou afundada aparece na extremidade do fruto, comum em tomate e pimentão."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "A absorção irregular de cálcio durante o desenvolvimento do fruto costuma estar ligada à umidade instável, raízes estressadas ou salinidade."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Remova frutos muito danificados.\n2. Mantenha a umidade do solo mais regular e confira a drenagem.\n3. Evite adubação excessiva; cálcio no solo não resolve se as raízes não conseguem absorvê-lo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Frutos rachados",
+      "summary": "Fendas aparecem na casca durante o amadurecimento.",
+      "article": {
+        "id": "frutos-rachados",
+        "title": "Frutos rachados",
+        "summary": "Fendas aparecem na casca durante o amadurecimento.",
+        "category": "Diagnóstico · Frutas",
+        "minutesRead": 2,
+        "icon": "grain",
+        "tip": "A cobertura morta ajuda a reduzir oscilações de umidade no solo.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "O fruto abre em rachaduras circulares ou longitudinais, às vezes depois de uma chuva ou rega abundante."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Uma entrada rápida de água após período seco pode fazer o interior crescer mais depressa que a casca."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Colha frutos maduros ou quase maduros antes de chuvas fortes.\n2. Regue de forma regular e mantenha cobertura morta sem encostar no caule.\n3. Descarte frutos abertos que apresentem mofo ou mau cheiro."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Queda de frutos verdes",
+      "summary": "Frutos pequenos se soltam antes de amadurecer.",
+      "article": {
+        "id": "queda-de-frutos-verdes",
+        "title": "Queda de frutos verdes",
+        "summary": "Frutos pequenos se soltam antes de amadurecer.",
+        "category": "Diagnóstico · Frutas",
+        "minutesRead": 2,
+        "icon": "fruit",
+        "tip": "Algumas plantas descartam naturalmente parte dos frutos; observe se a queda é generalizada.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Frutos ainda verdes caem enquanto outros permanecem na planta."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Calor ou frio extremos, estresse hídrico, pouca polinização, excesso de frutos ou danos por pragas podem contribuir."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Mantenha água e luz adequadas à espécie.\n2. Proteja a planta de calor intenso e examine flores e frutos por danos.\n3. Em plantas muito carregadas, apoie ramos e evite fertilizante rico em nitrogênio."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

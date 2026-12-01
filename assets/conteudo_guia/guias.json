@@ -1,0 +1,101 @@
+[
+  {
+    "id": "rega",
+    "number": "01",
+    "title": "Como regar sem exagerar",
+    "summary": "O solo conta quando está na hora de molhar.",
+    "category": "Rega",
+    "minutesRead": 3,
+    "icon": "waterDrop",
+    "tip": "Use o dedo como teste: a superfície pode parecer seca enquanto a terra logo abaixo ainda está úmida.",
+    "sections": [
+      {
+        "heading": "Confira o solo antes",
+        "paragraphs": [
+          "Toque a terra a alguns centímetros da superfície. Se ainda estiver úmida, espere e confira novamente mais tarde.",
+          "Vasos pequenos e dias quentes secam mais rápido; a frequência depende do clima, do tamanho do vaso e da planta."
+        ]
+      },
+      {
+        "heading": "Regue por toda a superfície",
+        "paragraphs": [
+          "Quando o solo estiver seco, despeje água devagar até umedecer o torrão e começar a escorrer pelos furos.",
+          "Esvazie o pratinho depois da drenagem. Raízes constantemente encharcadas podem ficar sem oxigênio e apodrecer."
+        ]
+      },
+      {
+        "heading": "Observe a resposta da planta",
+        "paragraphs": [
+          "Folhas murchas podem indicar sede, calor ou raízes comprometidas. Confira a umidade antes de decidir regar.",
+          "Prefira regar a terra pela manhã e evite molhar as folhas sem necessidade."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luz",
+    "number": "02",
+    "title": "A luz certa para crescer",
+    "summary": "Sol suave pela manhã deixa as folhas felizes.",
+    "category": "Luz",
+    "minutesRead": 3,
+    "icon": "sun",
+    "tip": "Gire o vaso um quarto de volta a cada semana para favorecer um crescimento mais uniforme.",
+    "sections": [
+      {
+        "heading": "Descubra quanta luz o espaço recebe",
+        "paragraphs": [
+          "Observe o local em diferentes horários e conte por quanto tempo o sol direto alcança as folhas.",
+          "Uma janela clara pode oferecer luz indireta; isso não equivale necessariamente a várias horas de sol direto."
+        ]
+      },
+      {
+        "heading": "Leia os sinais de crescimento",
+        "paragraphs": [
+          "Caules muito compridos e inclinados na direção da janela podem indicar pouca luz.",
+          "Manchas claras ou queimadas após mover a planta para o sol podem ser sinal de exposição intensa demais."
+        ]
+      },
+      {
+        "heading": "Ajuste o local aos poucos",
+        "paragraphs": [
+          "Alface e hortaliças de folhas geralmente toleram sol suave. Tomate e pimentão costumam precisar de mais luz.",
+          "Ao mudar uma planta de lugar, aumente a exposição gradualmente e acompanhe a reação das folhas."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "folhas",
+    "number": "03",
+    "title": "Folhas bonitas e verdes",
+    "summary": "Observe as folhas para perceber mudanças cedo.",
+    "category": "Nutrição",
+    "minutesRead": 3,
+    "icon": "eco",
+    "tip": "Uma foto semanal ajuda a comparar a evolução e perceber se a mudança feita realmente ajudou.",
+    "sections": [
+      {
+        "heading": "Observe onde a mudança começa",
+        "paragraphs": [
+          "Amarelecimento nas folhas antigas, manchas e bordas secas podem ter causas diferentes. Anote quando surgiram e em quais folhas.",
+          "Confira também o verso das folhas e o caule para procurar insetos, teias ou sinais de fungos."
+        ]
+      },
+      {
+        "heading": "Revise água, luz e drenagem",
+        "paragraphs": [
+          "Excesso ou falta de água, pouca luz, calor e raízes apertadas são causas comuns de folhas alteradas.",
+          "Só considere falta de nutrientes depois de revisar esses fatores. Adubo em excesso também pode prejudicar as raízes."
+        ]
+      },
+      {
+        "heading": "Faça mudanças simples e graduais",
+        "paragraphs": [
+          "Corrija primeiro o fator mais provável, como deixar o vaso drenar ou afastá-lo do sol forte da tarde.",
+          "Retire folhas muito danificadas com ferramenta limpa e observe os brotos novos antes de aplicar qualquer produto."
+        ]
+      }
+    ]
+  }
+]

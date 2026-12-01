@@ -1,0 +1,105 @@
+{
+  "name": "Plantas",
+  "icon": "grass",
+  "problems": [
+    {
+      "title": "Crescimento estagnado",
+      "summary": "A planta cresce pouco ou parou de produzir brotos.",
+      "article": {
+        "id": "crescimento-estagnado",
+        "title": "Crescimento estagnado",
+        "summary": "A planta cresce pouco ou parou de produzir brotos.",
+        "category": "Diagnóstico · Plantas",
+        "minutesRead": 2,
+        "icon": "growth",
+        "tip": "Faça uma alteração por vez e acompanhe os brotos novos para saber o que ajudou.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Por várias semanas, folhas e caules quase não aumentam, mesmo durante a época normal de crescimento."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Pouca luz, frio ou calor fora da faixa adequada, vaso pequeno, raízes compactadas e desequilíbrio de água ou nutrientes podem limitar o crescimento."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Compare a luz, temperatura e espaço com as necessidades da espécie.\n2. Confira raízes e drenagem antes de considerar o replante.\n3. Retome adubação moderada somente se a planta estiver ativa e o produto for apropriado."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Planta murcha mesmo com solo úmido",
+      "summary": "Folhas caídas apesar de a terra continuar molhada.",
+      "article": {
+        "id": "planta-murcha-mesmo-com-solo-mido",
+        "title": "Planta murcha mesmo com solo úmido",
+        "summary": "Folhas caídas apesar de a terra continuar molhada.",
+        "category": "Diagnóstico · Plantas",
+        "minutesRead": 2,
+        "icon": "waterDrop",
+        "tip": "Solo úmido e planta murcha não significam necessariamente sede; regar mais pode agravar o problema.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "A planta perde firmeza, mas a superfície e o interior do substrato permanecem úmidos por bastante tempo."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Raízes sem oxigênio por excesso de água, drenagem bloqueada ou apodrecimento podem impedir a absorção. Calor intenso também pode causar murcha temporária."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Não acrescente água enquanto o substrato estiver encharcado.\n2. Desobstrua os furos e esvazie o pratinho.\n3. Se o mau cheiro persistir, examine as raízes e remova partes comprometidas com ferramenta limpa."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Estiolamento por falta de luz",
+      "summary": "Caules alongados e frágeis se inclinam para a janela.",
+      "article": {
+        "id": "estiolamento-por-falta-de-luz",
+        "title": "Estiolamento por falta de luz",
+        "summary": "Caules alongados e frágeis se inclinam para a janela.",
+        "category": "Diagnóstico · Plantas",
+        "minutesRead": 2,
+        "icon": "twilight",
+        "tip": "A aclimatação gradual protege folhas que cresceram em ambientes mais sombreados.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Os entrenós ficam compridos, as folhas podem ser menores e a planta se curva em direção à fonte de luz."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "A planta recebe menos luz do que precisa ou a iluminação chega de um único lado."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Aproxime-a de uma janela mais clara, observando o calor do vidro.\n2. Aumente a exposição gradualmente para evitar queimaduras.\n3. Gire o vaso de tempos em tempos e considere uma luz de cultivo adequada se necessário."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

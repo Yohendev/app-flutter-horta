@@ -1,0 +1,171 @@
+{
+  "name": "Pragas",
+  "icon": "bug",
+  "problems": [
+    {
+      "title": "Pulgões",
+      "summary": "Insetos pequenos se agrupam em brotos e no verso das folhas.",
+      "article": {
+        "id": "pulg-es",
+        "title": "Pulgões",
+        "summary": "Insetos pequenos se agrupam em brotos e no verso das folhas.",
+        "category": "Diagnóstico · Pragas",
+        "minutesRead": 2,
+        "icon": "bug",
+        "tip": "Confira os brotos novos algumas vezes por semana durante a estação de crescimento.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Colônias de insetos macios podem vir acompanhadas de folhas enroladas e uma secreção pegajosa."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Pulgões se multiplicam rapidamente em brotos tenros; excesso de nitrogênio pode favorecer crescimento muito macio."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Retire colônias pequenas com os dedos ou jato suave de água.\n2. Pode apenas os brotos muito infestados.\n3. Preserve joaninhas e outros predadores; se necessário, use produto apropriado seguindo o rótulo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cochonilhas",
+      "summary": "Pequenas placas ou massas brancas ficam presas aos caules.",
+      "article": {
+        "id": "cochonilhas",
+        "title": "Cochonilhas",
+        "summary": "Pequenas placas ou massas brancas ficam presas aos caules.",
+        "category": "Diagnóstico · Pragas",
+        "minutesRead": 2,
+        "icon": "bug",
+        "tip": "Inspecione plantas recém-compradas antes de colocá-las perto da horta.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Saliências marrons ou massas brancas semelhantes a algodão aparecem em nervuras, axilas e caules."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Cochonilhas sugam a seiva e podem chegar em mudas ou vasos novos. A folhagem muito densa dificulta encontrá-las."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Isole o vaso e remova poucos insetos manualmente com pano úmido.\n2. Pode partes muito tomadas e descarte-as.\n3. Repita a inspeção; para infestações persistentes, escolha controle adequado à planta e siga o rótulo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ácaros / Teias finas",
+      "summary": "Pontos claros e teias delicadas aparecem nas folhas.",
+      "article": {
+        "id": "-caros-teias-finas",
+        "title": "Ácaros / Teias finas",
+        "summary": "Pontos claros e teias delicadas aparecem nas folhas.",
+        "category": "Diagnóstico · Pragas",
+        "minutesRead": 2,
+        "icon": "search",
+        "tip": "Uma lupa simples ajuda a diferenciar ácaros de poeira ou teias de aranha.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Folhas ficam salpicadas ou bronzeadas e podem apresentar teias muito finas, sobretudo no verso."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Ácaros se reproduzem rapidamente em condições quentes e secas e são difíceis de ver a olho nu."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Isole a planta e lave o verso das folhas com água.\n2. Remova folhas muito afetadas e repita a inspeção após alguns dias.\n3. Use apenas um controle apropriado para ácaros e hortaliças se a infestação persistir."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Mosca-branca",
+      "summary": "Pequenos insetos brancos levantam voo ao tocar a planta.",
+      "article": {
+        "id": "mosca-branca",
+        "title": "Mosca-branca",
+        "summary": "Pequenos insetos brancos levantam voo ao tocar a planta.",
+        "category": "Diagnóstico · Pragas",
+        "minutesRead": 2,
+        "icon": "air",
+        "tip": "Armadilhas adesivas ajudam a monitorar adultos, mas não substituem a inspeção das folhas.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Insetos minúsculos ficam sob as folhas; ao movimentá-las, vários voam. Pode haver folhas amareladas e pegajosas."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "A mosca-branca se instala principalmente no verso das folhas e pode se espalhar entre vasos próximos."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Isole plantas infestadas e lave o verso das folhas.\n2. Remova folhas muito tomadas e controle ervas hospedeiras ao redor.\n3. Se necessário, use armadilha amarela apenas para monitorar e siga orientação de controle apropriada."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lesmas e caracóis",
+      "summary": "Folhas têm furos irregulares e rastros brilhantes.",
+      "article": {
+        "id": "lesmas-e-carac-is",
+        "title": "Lesmas e caracóis",
+        "summary": "Folhas têm furos irregulares e rastros brilhantes.",
+        "category": "Diagnóstico · Pragas",
+        "minutesRead": 2,
+        "icon": "pest",
+        "tip": "Regar pela manhã deixa a superfície menos úmida durante a noite.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Mordidas grandes e irregulares aparecem em folhas tenras; rastros brilhantes podem ficar no solo ou no vaso."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Lesmas e caracóis se escondem em locais frescos e úmidos durante o dia e se alimentam principalmente à noite."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Procure-os ao entardecer e remova-os manualmente.\n2. Retire tábuas, folhas acumuladas e esconderijos próximos aos vasos.\n3. Proteja mudas com barreiras físicas seguras para crianças e animais."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

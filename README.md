@@ -11,17 +11,18 @@ Este projeto faz parte de um Projeto Integrador e reúne interface mobile, model
 - Registrar a conclusão de cuidados de rega e luz.
 - Consultar detalhes, histórico de estado e informações da planta.
 - Acompanhar uma lista de plantas desejadas.
-- Explorar um catálogo de hortaliças com filtros por ambiente de cultivo.
-- Categorizar até 10 hortaliças da página inicial por folhas, raízes, frutos e ervas.
+- Explorar um catálogo local de 20 hortaliças, com filtros por ambiente de cultivo e categoria.
+- Visualizar fotos locais das hortaliças, com enriquecimento de dados e imagens online quando disponível.
 - Favoritar espécies e enviar ou atualizar itens na lista de desejos.
 - Abrir fichas completas com luminosidade, temperatura, colheita e dicas de solo.
 - Mover hortaliças da lista de desejos para o cultivo.
 - Preparar a fase de crescimento das plantas do catálogo.
 - Pesquisar hortaliças pelo nome no catálogo local e em resultados online restritos a espécies cultiváveis.
-- Utilizar a API Growstuff para buscar hortaliças agrícolas, fotos e dados de cultivo.
+- Utilizar a API Growstuff para complementar dados e fotos de cultivo; imagens online também podem vir da Wikimedia.
 - Informar claramente quando a planta precisa de rega ou já foi regada.
 - Exibir uma mensagem clara quando uma pesquisa não encontra hortaliças.
-- Consultar um guia com orientações de cuidado.
+- Ler guias e artigos em páginas deslizantes e consultar dicas práticas de cultivo.
+- Diagnosticar problemas por folhas, planta, caule, flores, frutos e pragas, com orientações de tratamento e prevenção.
 - Simular o escaneamento de uma folha e o diagnóstico de possíveis deficiências.
 - Registrar tratamentos e reavaliar plantas em recuperação.
 - Arquivar plantas que não fazem mais parte do cultivo ativo.
@@ -63,7 +64,7 @@ As principais áreas são:
 
 1. **Início** — saudação, situação da horta e cuidados do dia.
 2. **Plantas** — cadastro, busca visual e acompanhamento das plantas.
-3. **Guia** — dicas de rega, luz e nutrição.
+3. **Guia** — artigos interativos sobre cuidados, cultivo e diagnóstico botânico.
 4. **Perfil** — informações do jardineiro e dados do cultivo.
 5. **Detalhes da planta** — estado de saúde, cuidados e informações específicas.
 6. **Scanner** — simulação do diagnóstico por imagem.
@@ -72,51 +73,42 @@ As principais áreas são:
 
 ```text
 lib/
-├── main.dart                 # Inicialização do aplicativo e registro de partes
-├── modelos_horta.dart        # Entidades e regras do domínio
-├── diagnostico_saude.dart    # Controle do diagnóstico de saúde (UC-07)
-├── app/
-│   └── horta_app.dart        # Widget raiz e configuração do tema
-├── shell/
-│   ├── garden_shell.dart     # Estrutura principal e navegação com abas
-│   └── garden_navigation.dart # Barra inferior com entalhe anatômico
-├── pages/
-│   ├── home_page.dart        # Painel inicial e tarefas diárias
-│   ├── plants_page.dart      # Lista de cultivo ativo e lista de desejos
-│   ├── plant_detail_page.dart # Ficha da planta em cultivo e ações de rega
-│   ├── care_guide_page.dart  # Guias de cuidados e dicas práticas
-│   ├── profile_page.dart     # Perfil e preferências do jardineiro
-│   ├── scanner_page.dart     # Simulação do escaneamento e diagnóstico
-│   └── ficha_hortalica_page.dart # Detalhes da hortaliça no catálogo
-├── widgets/
-│   ├── common_widgets.dart   # Componentes e ilustrações vetoriais compartilhadas
-│   ├── catalog_image.dart    # Carregador de fotos com tratamento de estados
-│   └── catalogo_widgets.dart # Seção de catálogo, filtros e wishlist
-├── controllers/
-│   ├── catalogo_controller.dart # Gerenciamento de estado do catálogo
-|   └── diagnostico_controller.dart # Orquestração do fluxo de diagnóstico e análise
-├── data/
-|   ├── catalogo_hortalicas.dart # Dados locais das espécies disponíveis
-|   └── catalogo_api_service.dart # Integração externa com Growstuff / Wikimedia
-|
-└── services/
-    ├── gemini_plant_service.dart    # Integração com a API Gemini para análise de plantas
-    ├── groq_plant_service.dart      # Integração com a API Groq para análise de plantas
-    └── resultado_analise.dart       # Modelo de dados do resultado do diagnóstico 
+├── main.dart                  # Inicialização e composição das partes do aplicativo
+├── app/                       # Widget raiz e tema
+├── controllers/               # Estado do catálogo e fluxo de diagnóstico
+├── data/                      # Catálogos e repositório de conteúdo local
+├── modelos/                   # Modelos tipados do catálogo e dos artigos
+├── pages/                     # Telas do aplicativo
+├── services/                  # Integrações de análise e modelos de resposta
+├── shell/                     # Navegação principal e barra inferior
+└── widgets/                   # Componentes reutilizáveis e fichas deslizantes
+
+assets/
+├── hortalicas/                # Fotos locais do catálogo
+└── conteudo_guia/             # Guias, artigos e categorias de diagnóstico em JSON
+
+test/                          # Testes de widget e de comportamento
 ```
 
 Cada camada tem uma responsabilidade principal:
 
 - `app` configura o aplicativo e o tema global.
 - `shell` gerencia a navegação e a orquestração entre abas.
-- `pages` contém as telas modulares do aplicativo (uma por arquivo).
-- `widgets` reúne os componentes visuais reutilizáveis e ilustrações.
+- `pages` contém as telas do aplicativo.
+- `widgets` reúne componentes reutilizáveis, incluindo os leitores de artigos e o explorador de diagnóstico.
 - `controllers` gerencia o estado reativo da aplicação.
-- `data` provê os repositórios locais e serviços de integração de dados.
+- `data` reúne o catálogo local, os dados complementares e o repositório de conteúdo.
+- `modelos` contém os modelos tipados das hortaliças e do conteúdo do Guia.
 - `modelos_horta.dart` concentra o modelo de domínio do cultivo.
 - `diagnostico_saude.dart` concentra a lógica de diagnóstico.
 - `test` verifica o comportamento das regras e dos widgets.
 - `services` encapsula integrações com serviços externos (como APIs de IA) e os modelos de dados de resposta.
+
+### Catálogo e conteúdo do Guia
+
+O catálogo mantém os dados de 20 hortaliças em arquivos separados: o agregador `lib/data/catalogo_hortalicas.dart` combina as listas iniciais e complementares, preservando a ordem usada pela aplicação. As fotos JPG correspondentes ficam em `assets/hortalicas/`; quando há conexão, o serviço pode complementar os dados e usar fotos do Growstuff ou da Wikimedia.
+
+Os guias, quatro artigos de exploração e seis categorias de diagnóstico ficam em arquivos JSON separados dentro de `assets/conteudo_guia/`. O aplicativo carrega esse conteúdo localmente, sem depender de uma API para abrir o Guia. Esses arquivos são incluídos no aplicativo e podem ser inspecionados; JSON local organiza os dados, mas não os protege nem os oculta.
 
 ## Como executar
 
@@ -172,7 +164,7 @@ Verifique problemas de análise estática:
 flutter analyze
 ```
 
-Os testes cobrem regras de cultivo, diagnósticos, cadastro de plantas, cuidados, tratamentos, reavaliação e navegação entre telas.
+Os testes cobrem regras de cultivo, catálogo, carregamento do conteúdo JSON, leitura de guias e artigos, diagnóstico por sintomas, cadastro de plantas, cuidados, tratamentos, reavaliação e navegação entre telas.
 
 ## Arquitetura e modelagem
 

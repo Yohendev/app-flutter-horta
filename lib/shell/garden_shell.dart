@@ -17,7 +17,6 @@ class _GardenShellState extends State<GardenShell> {
     email: 'julia@example.com',
   );
   late final _horta = _jardineiro.criarHorta('Sua horta');
-  late final EspeciePlanta _especieGuia;
   Planta? _plantaEmDestaque;
   final _deficiencia = Deficiencia(
     nome: 'Possível falta de nitrogênio',
@@ -36,29 +35,6 @@ class _GardenShellState extends State<GardenShell> {
     final agora = DateTime.now();
     final hortalica = _catalogoController.hortalicaPorId('alface')!;
     final alface = _especieDoCatalogo(hortalica);
-    _especieGuia = alface;
-    alface
-      ..recomendarGuia(
-        GuiaCuidado(
-          titulo: 'Como regar sem exagerar',
-          conteudo: 'O solo conta quando está na hora de molhar.',
-          categoria: TipoCuidado.rega,
-        ),
-      )
-      ..recomendarGuia(
-        GuiaCuidado(
-          titulo: 'A luz certa para crescer',
-          conteudo: 'Sol suave pela manhã deixa as folhas felizes.',
-          categoria: TipoCuidado.luz,
-        ),
-      )
-      ..recomendarGuia(
-        GuiaCuidado(
-          titulo: 'Folhas bonitas e verdes',
-          conteudo: 'Identifique carências antes que elas avancem.',
-          categoria: TipoCuidado.nutricao,
-        ),
-      );
     _plantar(
       apelido: 'Alface crespa',
       dataPlantio: DateTime(agora.year, agora.month, agora.day - 12),
@@ -239,7 +215,7 @@ class _GardenShellState extends State<GardenShell> {
         onCultivarCatalogo: _adicionarCatalogo,
         onOpenCatalogo: _abrirFichaCatalogo,
       ),
-      CareGuidePage(especie: _especieGuia),
+      const CareGuidePage(),
       ProfilePage(jardineiro: _jardineiro, plantasAtivas: plantas.length),
     ];
 

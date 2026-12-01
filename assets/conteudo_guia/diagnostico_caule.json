@@ -1,0 +1,105 @@
+{
+  "name": "Caule",
+  "icon": "spa",
+  "problems": [
+    {
+      "title": "Apodrecimento da base",
+      "summary": "A região junto ao solo escurece e pode ficar úmida.",
+      "article": {
+        "id": "apodrecimento-da-base",
+        "title": "Apodrecimento da base",
+        "summary": "A região junto ao solo escurece e pode ficar úmida.",
+        "category": "Diagnóstico · Caule",
+        "minutesRead": 2,
+        "icon": "spa",
+        "tip": "Não reutilize o substrato de uma planta com apodrecimento avançado.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "A base do caule amolece, escurece ou se estreita; a planta pode tombar mesmo com folhas ainda verdes."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Solo encharcado, recipiente sem drenagem e fungos associados à umidade podem favorecer a deterioração da base."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Isole a planta e suspenda a rega até o excesso de água sair.\n2. Retire partes totalmente moles com ferramenta desinfetada.\n3. Replante apenas se houver raízes saudáveis, usando vaso limpo e substrato drenante."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Caule mole ou escuro",
+      "summary": "O caule perde firmeza ou muda de cor.",
+      "article": {
+        "id": "caule-mole-ou-escuro",
+        "title": "Caule mole ou escuro",
+        "summary": "O caule perde firmeza ou muda de cor.",
+        "category": "Diagnóstico · Caule",
+        "minutesRead": 2,
+        "icon": "thermometer",
+        "tip": "Se o escurecimento avançar rapidamente, descarte a planta em vez de compostar os tecidos afetados.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Partes do caule ficam escuras, translúcidas ou macias; confira se a alteração avança a partir da base."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Excesso de umidade, ferimentos, frio intenso e infecções podem causar escurecimento e perda de firmeza."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Afaste a planta de outras e examine toda a extensão do caule.\n2. Remova apenas tecido claramente comprometido com ferramenta limpa.\n3. Corrija a rega e mantenha folhas e caule secos quando possível."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rachaduras no caule",
+      "summary": "Fendas surgem no caule ou nos ramos.",
+      "article": {
+        "id": "rachaduras-no-caule",
+        "title": "Rachaduras no caule",
+        "summary": "Fendas surgem no caule ou nos ramos.",
+        "category": "Diagnóstico · Caule",
+        "minutesRead": 2,
+        "icon": "crack",
+        "tip": "Tutorar ramos carregados reduz o esforço sobre o caule.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "A casca se abre em uma linha ou fissura; pode haver tecido seco ou exposição da parte interna."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Crescimento rápido, variação brusca na disponibilidade de água, vento, peso de frutos ou dano mecânico podem provocar rachaduras."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Apoie o ramo se estiver carregado e evite movimentá-lo.\n2. Mantenha a rega regular, sem alternar entre seca extrema e encharcamento.\n3. Limpe ferramentas antes de podar partes quebradas."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

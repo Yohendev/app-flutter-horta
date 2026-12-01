@@ -1,0 +1,130 @@
+[
+  {
+    "id": "compostagem",
+    "title": "Compostagem para iniciantes",
+    "summary": "Transforme restos da cozinha em adubo sem mau cheiro.",
+    "category": "Solo e compostagem",
+    "minutesRead": 4,
+    "icon": "compost",
+    "tip": "Deixe um pote de folhas secas ao lado da composteira para cobrir os restos frescos a cada adição.",
+    "sections": [
+      {
+        "heading": "Comece com uma mistura equilibrada",
+        "paragraphs": [
+          "Separe um recipiente ventilado e alterne restos vegetais úmidos, como cascas e borra de café, com materiais secos, como folhas secas e papelão sem tinta.",
+          "Pique os restos em pedaços menores e cubra cada camada úmida com material seco. Isso ajuda a controlar a umidade e o cheiro."
+        ]
+      },
+      {
+        "heading": "O que pode e o que deve ficar de fora",
+        "paragraphs": [
+          "Em uma composteira doméstica, use cascas, talos, folhas, borra de café e saquinhos de chá sem plástico.",
+          "Evite carne, peixe, laticínios, óleo, comida muito temperada, fezes de animais e plantas doentes. Esses materiais podem atrair pragas ou trazer riscos."
+        ]
+      },
+      {
+        "heading": "Mantenha a composteira saudável",
+        "paragraphs": [
+          "O conteúdo deve ficar úmido como uma esponja torcida, sem água acumulada. Misture de tempos em tempos para permitir a entrada de ar.",
+          "Se aparecer cheiro desagradável, acrescente folhas secas ou papelão e verifique se há excesso de água. O composto maduro fica escuro, solto e com cheiro de terra."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rebrota",
+    "title": "Replante as frutas e vegetais da sua cozinha",
+    "summary": "Experimente rebrotar alimentos com água, vasos e sementes.",
+    "category": "Propagação",
+    "minutesRead": 5,
+    "icon": "spa",
+    "tip": "Use água limpa e troque-a com frequência nas rebrotas. Assim você reduz odores e mantém a base mais saudável.",
+    "sections": [
+      {
+        "heading": "Cebolinha e alface",
+        "paragraphs": [
+          "Deixe a base da cebolinha com as raízes em um copo com pouca água e troque a água a cada dois dias. Quando surgirem brotos, plante em substrato.",
+          "A base da alface pode formar algumas folhas novas em um prato raso com água. É uma experiência de rebrota; para colher uma planta completa, semeie também."
+        ]
+      },
+      {
+        "heading": "Abacaxi, alho e gengibre",
+        "paragraphs": [
+          "Retire a coroa do abacaxi, deixe a base secar e coloque-a em substrato drenante e iluminado. O enraizamento é lento e a frutificação pode levar anos.",
+          "Plante um dente de alho com a ponta para cima para colher folhas ou formar um bulbo em condições adequadas. Um pedaço de gengibre com broto pode ser plantado raso em vaso largo."
+        ]
+      },
+      {
+        "heading": "Sementes e cuidados iniciais",
+        "paragraphs": [
+          "Sementes de tomate, pimentão e muitas outras hortaliças podem ser lavadas, secas e semeadas. Nem todas as variedades reproduzem as características do fruto original.",
+          "Use recipiente com furos, substrato leve e um local claro. Transplante quando a muda estiver firme e tiver raízes suficientes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "protecao-horta",
+    "title": "Dicas para manter aves e pragas longe do jardim",
+    "summary": "Proteja a horta com prevenção e barreiras físicas.",
+    "category": "Proteção natural",
+    "minutesRead": 4,
+    "icon": "pest",
+    "tip": "Cubra mudas recém-plantadas com uma tela bem presa, deixando espaço para crescer e para a circulação de ar.",
+    "sections": [
+      {
+        "heading": "Proteja sem machucar a fauna",
+        "paragraphs": [
+          "Redes próprias para jardim ou tecido de cobertura podem impedir o acesso de aves e insetos. Prenda as bordas e mantenha a cobertura afastada das plantas.",
+          "Fitas refletivas podem funcionar por algum tempo, mas altere a posição delas. Não use armadilhas com cola, venenos ou objetos que possam ferir animais."
+        ]
+      },
+      {
+        "heading": "Inspecione e remova pragas cedo",
+        "paragraphs": [
+          "Examine o verso das folhas e os brotos novos. Retire manualmente lagartas e lesmas quando encontrar poucas e remova folhas muito infestadas.",
+          "Um jato suave de água pode desalojar pulgões. Preserve joaninhas e outros insetos benéficos, que ajudam a equilibrar o jardim."
+        ]
+      },
+      {
+        "heading": "Use produtos com cuidado",
+        "paragraphs": [
+          "Plantas aromáticas podem diversificar o canteiro, mas não garantem afastar pragas. Barreiras e monitoramento costumam ser mais previsíveis.",
+          "Se precisar de um produto, escolha um apropriado para hortaliças e siga exatamente o rótulo, inclusive as orientações para polinizadores e intervalo até a colheita."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hortalicas-em-casa",
+    "title": "Melhores vegetais e temperos para cultivar em casa",
+    "summary": "Espécies fáceis para apartamentos e espaços pequenos.",
+    "category": "Escolha de plantas",
+    "minutesRead": 4,
+    "icon": "yard",
+    "tip": "Para o primeiro cultivo, escolha duas espécies de folhas e um tempero; assim fica mais fácil aprender a rotina de cada vaso.",
+    "sections": [
+      {
+        "heading": "Comece por folhas e temperos",
+        "paragraphs": [
+          "Alface e cebolinha crescem bem em recipientes com drenagem e podem ser colhidas aos poucos. Rúcula também é uma boa opção para ciclos curtos.",
+          "Manjericão gosta de bastante luz. Hortelã tolera meia-sombra e se espalha com facilidade, por isso é melhor mantê-la em vaso próprio."
+        ]
+      },
+      {
+        "heading": "Escolha o vaso conforme a planta",
+        "paragraphs": [
+          "Tomate-cereja e pimenta precisam de sol, recipiente maior e, em alguns casos, tutor. Confira o porte da variedade antes de escolher o vaso.",
+          "Em ambientes internos, prefira uma janela muito clara. Se as mudas ficarem alongadas e inclinadas, talvez precisem de mais luz."
+        ]
+      },
+      {
+        "heading": "Prepare um espaço simples",
+        "paragraphs": [
+          "Use vasos com furos, substrato adequado e pratos que possam ser esvaziados. Agrupe plantas com necessidades parecidas de luz e água.",
+          "Comece com poucas espécies, observe o espaço por alguns dias e aumente a horta quando entender como ele recebe sol."
+        ]
+      }
+    ]
+  }
+]

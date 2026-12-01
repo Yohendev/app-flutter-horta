@@ -1,0 +1,138 @@
+{
+  "name": "Folhas",
+  "icon": "eco",
+  "problems": [
+    {
+      "title": "Folhas amareladas / Clorose",
+      "summary": "O verde perde intensidade em parte ou em toda a folha.",
+      "article": {
+        "id": "folhas-amareladas-clorose",
+        "title": "Folhas amareladas / Clorose",
+        "summary": "O verde perde intensidade em parte ou em toda a folha.",
+        "category": "Diagnóstico · Folhas",
+        "minutesRead": 2,
+        "icon": "eco",
+        "tip": "Não aplique adubo às cegas: primeiro descarte excesso de água e problemas nas raízes.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "A folha fica amarela entre as nervuras ou por inteiro. Observe se o sinal começa nas folhas antigas ou nas novas."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Rega excessiva, drenagem ruim, pouca luz e falta de nutrientes podem causar amarelamento. Pragas e raízes danificadas também são possibilidades."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Confira a umidade e os furos do vaso antes de regar novamente.\n2. Examine o verso das folhas e ajuste a luz aos poucos.\n3. Só adube se o crescimento e o substrato também indicarem necessidade."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Manchas marrons",
+      "summary": "Marcas secas ou escuras aparecem em folhas e bordas.",
+      "article": {
+        "id": "manchas-marrons",
+        "title": "Manchas marrons",
+        "summary": "Marcas secas ou escuras aparecem em folhas e bordas.",
+        "category": "Diagnóstico · Folhas",
+        "minutesRead": 2,
+        "icon": "blur",
+        "tip": "Observe a evolução por alguns dias: manchas que se espalham merecem isolamento temporário da planta.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Podem ser pontos pequenos, áreas irregulares ou bordas necrosadas. Note se aumentam depois de molhar a folhagem ou após sol forte."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Sol intenso repentino, folhas molhadas por muito tempo, baixa circulação de ar e alguns fungos ou bactérias podem produzir manchas parecidas."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Afaste a planta do sol mais forte se as marcas surgiram após uma mudança.\n2. Retire folhas muito afetadas com ferramenta limpa.\n3. Regue o solo, mantenha espaço entre vasos e evite reaproveitar folhas doentes na composteira."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pontas secas",
+      "summary": "As extremidades das folhas ficam secas e quebradiças.",
+      "article": {
+        "id": "pontas-secas",
+        "title": "Pontas secas",
+        "summary": "As extremidades das folhas ficam secas e quebradiças.",
+        "category": "Diagnóstico · Folhas",
+        "minutesRead": 2,
+        "icon": "sun",
+        "tip": "Aumente a umidade do ambiente sem deixar água parada nas folhas ou no fundo do vaso.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "A ponta ou a margem fica marrom e crocante, enquanto o restante da folha pode continuar verde."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Rega irregular, ar muito seco, vento quente e acúmulo de sais no substrato são causas comuns. Raízes apertadas também podem dificultar a absorção de água."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Verifique a umidade da terra antes de regar.\n2. Proteja a planta de correntes de ar quente e confira se o vaso drena.\n3. Se houver crosta de sais, regue lentamente para lavar o substrato e deixe escorrer por completo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Oídio / Mofo branco",
+      "summary": "Uma camada esbranquiçada parece pó sobre as folhas.",
+      "article": {
+        "id": "o-dio-mofo-branco",
+        "title": "Oídio / Mofo branco",
+        "summary": "Uma camada esbranquiçada parece pó sobre as folhas.",
+        "category": "Diagnóstico · Folhas",
+        "minutesRead": 2,
+        "icon": "cloud",
+        "tip": "Não pulverize misturas caseiras nas folhas comestíveis: elas podem causar queimaduras e deixar resíduos.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Manchas brancas com aparência de pó aparecem na superfície das folhas e podem se espalhar para brotos novos."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "O oídio é um fungo favorecido por plantas muito próximas, pouca ventilação e condições ambientais propícias. O aspecto branco também pode ter outras causas."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Isole o vaso e retire as folhas muito atingidas.\n2. Melhore a circulação de ar e evite excesso de adubo nitrogenado.\n3. Se continuar avançando, procure orientação local sobre produto registrado para a cultura e siga o rótulo."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

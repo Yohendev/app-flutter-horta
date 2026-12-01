@@ -1,0 +1,105 @@
+{
+  "name": "Flores",
+  "icon": "flower",
+  "problems": [
+    {
+      "title": "Queda precoce de botões",
+      "summary": "Botões caem antes de abrir ou formar frutos.",
+      "article": {
+        "id": "queda-precoce-de-bot-es",
+        "title": "Queda precoce de botões",
+        "summary": "Botões caem antes de abrir ou formar frutos.",
+        "category": "Diagnóstico · Flores",
+        "minutesRead": 2,
+        "icon": "flower",
+        "tip": "Registre quando os botões caem e o clima da semana para identificar padrões.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Botões ainda fechados amarelecem, secam ou caem sem completar a floração."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Mudanças bruscas de temperatura, seca ou excesso de água, pouca luz e estresse após movimentar o vaso podem causar a queda."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Mantenha água e luz estáveis conforme a espécie.\n2. Evite mudar o vaso de lugar durante a formação dos botões.\n3. Verifique pragas pequenas nos botões antes de intervir."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Flores que não abrem",
+      "summary": "Os botões permanecem fechados ou secam.",
+      "article": {
+        "id": "flores-que-n-o-abrem",
+        "title": "Flores que não abrem",
+        "summary": "Os botões permanecem fechados ou secam.",
+        "category": "Diagnóstico · Flores",
+        "minutesRead": 2,
+        "icon": "bloom",
+        "tip": "Não force a abertura dos botões; ajuste o ambiente e espere a planta responder.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Botões se formam, mas não abrem; alguns ficam secos ou apresentam deformações."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "Luz insuficiente, temperatura inadequada, falta de água durante a floração e pragas podem impedir a abertura."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Confira as necessidades de luz e temperatura da espécie.\n2. Evite deixar o substrato secar completamente ou permanecer encharcado.\n3. Examine botões e pétalas em busca de insetos."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Mofo cinzento nas pétalas",
+      "summary": "Pétalas úmidas apresentam manchas ou penugem cinza.",
+      "article": {
+        "id": "mofo-cinzento-nas-p-talas",
+        "title": "Mofo cinzento nas pétalas",
+        "summary": "Pétalas úmidas apresentam manchas ou penugem cinza.",
+        "category": "Diagnóstico · Flores",
+        "minutesRead": 2,
+        "icon": "grain",
+        "tip": "Retire flores murchas com frequência para reduzir material úmido acumulado.",
+        "sections": [
+          {
+            "heading": "O que é / sintomas visuais",
+            "paragraphs": [
+              "Flores ficam manchadas, moles e podem desenvolver uma camada cinza, especialmente em ambientes úmidos."
+            ]
+          },
+          {
+            "heading": "Principais causas",
+            "paragraphs": [
+              "O fungo conhecido como mofo cinzento prospera com umidade persistente, flores velhas e pouca ventilação."
+            ]
+          },
+          {
+            "heading": "Como tratar e prevenir",
+            "paragraphs": [
+              "1. Remova flores afetadas e descarte-as no lixo.\n2. Melhore a circulação de ar e evite molhar as flores.\n3. Limpe ferramentas e mantenha folhas caídas fora do vaso."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
