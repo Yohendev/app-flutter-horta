@@ -194,3 +194,9 @@ A documentação técnica está disponível em:
 - [Diagrama de estados](Diagramas/05-diagrama-de-estados.md)
 - [Estrutura de componentes do código](Diagramas/06-diagrama-de-componentes-codigo.md)
 
+## Testes
+Equipe:
+- Isa Clara Siqueira de Oliveira Silva Bispo
+- João Vitor de Lima Barbosa
+- Ana Beatriz Duarte Pinheiro
+- João Vitor de Santana Silva
