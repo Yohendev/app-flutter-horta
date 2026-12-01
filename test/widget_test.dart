@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:horta/data/catalogo_hortalicas.dart';
 import 'package:horta/main.dart';
+import 'package:horta/modelos/hortalica_catalogo.dart';
 
 void main() {
   testWidgets('mostra mensagem quando a pesquisa não encontra hortaliça', (

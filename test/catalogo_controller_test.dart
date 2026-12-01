@@ -4,10 +4,33 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horta/controllers/catalogo_controller.dart';
 import 'package:horta/data/catalogo_api_service.dart';
+import 'package:horta/data/catalogo_hortalicas.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
+  test('o catálogo local mantém as novas hortaliças visíveis', () async {
+    final controller = CatalogoController(
+      apiService: CatalogoApiService(
+        client: MockClient((_) async => http.Response('', 404)),
+      ),
+    );
+    addTearDown(controller.dispose);
+
+    expect(controller.catalogoExibido, hasLength(catalogoHortalicas.length));
+    expect(
+      controller.catalogoExibido.map((item) => item.id),
+      containsAll(['brocolis', 'espinafre', 'abobrinha', 'quiabo', 'alho']),
+    );
+
+    await controller.buscar('brocolis');
+
+    expect(
+      controller.resultadosBusca.map((item) => item.id),
+      contains('brocolis'),
+    );
+  });
+
   test(
     'a busca atualiza a mesma hortaliça usada pelo catálogo e cultivo',
     () async {

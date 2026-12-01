@@ -1,8 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../controllers/catalogo_controller.dart';
-import '../data/catalogo_hortalicas.dart';
+import '../modelos/hortalica_catalogo.dart';
 import '../pages/ficha_hortalica_page.dart';
 import 'catalog_image.dart';
 
@@ -47,7 +48,8 @@ class SecaoCatalogoHortalicas extends StatefulWidget {
   final AbrirFichaCatalogo onOpen;
 
   @override
-  State<SecaoCatalogoHortalicas> createState() => _SecaoCatalogoHortalicasState();
+  State<SecaoCatalogoHortalicas> createState() =>
+      _SecaoCatalogoHortalicasState();
 }
 
 class _SecaoCatalogoHortalicasState extends State<SecaoCatalogoHortalicas> {
@@ -59,15 +61,18 @@ class _SecaoCatalogoHortalicasState extends State<SecaoCatalogoHortalicas> {
   List<HortalicaCatalogo> get _itens {
     var base = widget.controller.catalogoExibido;
     if (_termo.isNotEmpty) {
-      final t = _termo.toLowerCase();
+      final t = normalizarBuscaHortalica(_termo);
       final locais = widget.controller.catalogoExibido.where(
-        (i) => i.nome.toLowerCase().contains(t) || i.nomeCientifico.toLowerCase().contains(t),
+        (i) =>
+            normalizarBuscaHortalica(i.nome).contains(t) ||
+            normalizarBuscaHortalica(i.nomeCientifico).contains(t) ||
+            i.id.contains(t),
       );
       final ids = <String>{};
       base = [
         ...locais,
         ...widget.controller.resultadosBusca,
-      ].where((i) => ids.add(i.id)).take(10).toList();
+      ].where((i) => ids.add(i.id)).toList();
     }
     return base.where((i) => _filtro.aceita(i)).toList();
   }
@@ -153,7 +158,9 @@ class _SecaoCatalogoHortalicasState extends State<SecaoCatalogoHortalicas> {
             ),
           ),
           const SizedBox(height: 14),
-          if (_itens.isEmpty && _termo.isNotEmpty && !widget.controller.buscando)
+          if (_itens.isEmpty &&
+              _termo.isNotEmpty &&
+              !widget.controller.buscando)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 28),
@@ -163,7 +170,11 @@ class _SecaoCatalogoHortalicasState extends State<SecaoCatalogoHortalicas> {
               ),
               child: const Column(
                 children: [
-                  Icon(Icons.search_off_rounded, size: 42, color: Color(0xFF97BA7F)),
+                  Icon(
+                    Icons.search_off_rounded,
+                    size: 42,
+                    color: Color(0xFF97BA7F),
+                  ),
                   SizedBox(height: 8),
                   Text(
                     'Nenhuma hortaliça encontrada.',
@@ -385,7 +396,9 @@ class ListaDesejosCatalogo extends StatelessWidget {
                             children: [
                               Text(
                                 item.nome,
-                                style: const TextStyle(fontWeight: FontWeight.w800),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                               const SizedBox(height: 3),
                               Text(

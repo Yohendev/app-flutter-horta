@@ -1,130 +1,4 @@
-enum AmbienteCultivo { indoor, externo }
-
-enum NivelDificuldade { facil, medio, avancado }
-
-enum FaseCrescimento { semeadura, vegetativo, floracao, frutificacao }
-
-enum CategoriaHortalica { folhas, raizes, frutos, ervas }
-
-class HortalicaCatalogo {
-  const HortalicaCatalogo({
-    required this.id,
-    required this.nomePopular,
-    required this.nomeCientifico,
-    required this.descricao,
-    required this.categoria,
-    required this.dificuldade,
-    required this.ambientes,
-    required this.luminosidade,
-    required this.temperatura,
-    required this.tempoColheita,
-    required this.dicasSoloVaso,
-    this.imageUrl,
-    this.fonte,
-    this.germinacaoDias,
-    this.alturaCm,
-    this.expansaoCm,
-    this.espacamentoCm,
-    this.longevidadeDias,
-    this.climaIndicacao,
-    this.mesesSemeadura,
-    this.estiloColheita,
-  });
-
-  final String id;
-  final String nomePopular;
-  final String nomeCientifico;
-  final String descricao;
-  final CategoriaHortalica categoria;
-  final NivelDificuldade dificuldade;
-  final List<AmbienteCultivo> ambientes;
-  final String luminosidade;
-  final String temperatura;
-  final String tempoColheita;
-  final String dicasSoloVaso;
-  final String? imageUrl;
-  final String? fonte;
-  final String? germinacaoDias;
-  final double? alturaCm;
-  final double? expansaoCm;
-  final double? espacamentoCm;
-  final int? longevidadeDias;
-  final String? climaIndicacao;
-  final List<String>? mesesSemeadura;
-  final String? estiloColheita;
-
-  String get nome => nomePopular;
-
-  String get categoriaTexto => switch (categoria) {
-    CategoriaHortalica.folhas => 'Folhas',
-    CategoriaHortalica.raizes => 'Raízes',
-    CategoriaHortalica.frutos => 'Frutos',
-    CategoriaHortalica.ervas => 'Ervas',
-  };
-
-  HortalicaCatalogo copyWith({
-    String? nomePopular,
-    String? nomeCientifico,
-    String? descricao,
-    CategoriaHortalica? categoria,
-    NivelDificuldade? dificuldade,
-    List<AmbienteCultivo>? ambientes,
-    String? luminosidade,
-    String? temperatura,
-    String? tempoColheita,
-    String? dicasSoloVaso,
-    String? imageUrl,
-    String? fonte,
-    String? germinacaoDias,
-    double? alturaCm,
-    double? expansaoCm,
-    double? espacamentoCm,
-    int? longevidadeDias,
-    String? climaIndicacao,
-    List<String>? mesesSemeadura,
-    String? estiloColheita,
-  }) {
-    return HortalicaCatalogo(
-      id: id,
-      nomePopular: nomePopular ?? this.nomePopular,
-      nomeCientifico: nomeCientifico ?? this.nomeCientifico,
-      descricao: descricao ?? this.descricao,
-      categoria: categoria ?? this.categoria,
-      dificuldade: dificuldade ?? this.dificuldade,
-      ambientes: ambientes ?? this.ambientes,
-      luminosidade: luminosidade ?? this.luminosidade,
-      temperatura: temperatura ?? this.temperatura,
-      tempoColheita: tempoColheita ?? this.tempoColheita,
-      dicasSoloVaso: dicasSoloVaso ?? this.dicasSoloVaso,
-      imageUrl: imageUrl ?? this.imageUrl,
-      fonte: fonte ?? this.fonte,
-      germinacaoDias: germinacaoDias ?? this.germinacaoDias,
-      alturaCm: alturaCm ?? this.alturaCm,
-      expansaoCm: expansaoCm ?? this.expansaoCm,
-      espacamentoCm: espacamentoCm ?? this.espacamentoCm,
-      longevidadeDias: longevidadeDias ?? this.longevidadeDias,
-      climaIndicacao: climaIndicacao ?? this.climaIndicacao,
-      mesesSemeadura: mesesSemeadura ?? this.mesesSemeadura,
-      estiloColheita: estiloColheita ?? this.estiloColheita,
-    );
-  }
-
-  String get dificuldadeTexto => switch (dificuldade) {
-    NivelDificuldade.facil => 'Fácil',
-    NivelDificuldade.medio => 'Médio',
-    NivelDificuldade.avancado => 'Avançado',
-  };
-
-  String get resumoAmbiente {
-    if (ambientes.contains(AmbienteCultivo.indoor) &&
-        ambientes.contains(AmbienteCultivo.externo)) {
-      return '$dificuldadeTexto · Indoor e exterior';
-    }
-    return ambientes.contains(AmbienteCultivo.indoor)
-        ? '$dificuldadeTexto · Começar indoor'
-        : '$dificuldadeTexto · Exterior';
-  }
-}
+import '../modelos/hortalica_catalogo.dart';
 
 const catalogoHortalicas = <HortalicaCatalogo>[
   HortalicaCatalogo(
@@ -139,6 +13,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '15 °C a 25 °C',
     tempoColheita: '30 a 60 dias',
     dicasSoloVaso: 'Use vaso com 20 cm de profundidade, substrato leve e drenagem eficiente.',
+    imageUrl: 'assets/hortalicas/alface.jpg',
   ),
   HortalicaCatalogo(
     id: 'manjericao',
@@ -152,6 +27,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '18 °C a 30 °C',
     tempoColheita: '30 a 45 dias',
     dicasSoloVaso: 'Prefira vaso com 20 cm ou mais e solo fértil que retenha umidade sem encharcar.',
+    imageUrl: 'assets/hortalicas/manjericao.jpg',
   ),
   HortalicaCatalogo(
     id: 'hortela',
@@ -166,6 +42,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     tempoColheita: '45 a 60 dias',
     dicasSoloVaso:
         'Cultive separadamente em vaso com substrato úmido e boa drenagem.',
+    imageUrl: 'assets/hortalicas/hortela.jpg',
   ),
   HortalicaCatalogo(
     id: 'tomate-cereja',
@@ -179,6 +56,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '20 °C a 28 °C',
     tempoColheita: '60 a 90 dias',
     dicasSoloVaso: 'Use vaso de pelo menos 20 litros, tutor, solo fértil e drenagem eficiente.',
+    imageUrl: 'assets/hortalicas/tomate-cereja.jpg',
   ),
   HortalicaCatalogo(
     id: 'cenoura',
@@ -193,6 +71,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     tempoColheita: '70 a 100 dias',
     dicasSoloVaso:
         'Use vaso profundo, solo arenoso e descompactado, sem adubo fresco.',
+    imageUrl: 'assets/hortalicas/cenoura.jpg',
   ),
   HortalicaCatalogo(
     id: 'morango',
@@ -206,6 +85,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '16 °C a 24 °C',
     tempoColheita: '90 a 150 dias',
     dicasSoloVaso: 'Use substrato fértil e drenante em vaso largo com apoio para os frutos.',
+    imageUrl: 'assets/hortalicas/morango.jpg',
   ),
   HortalicaCatalogo(
     id: 'rucula',
@@ -220,6 +100,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     tempoColheita: '25 a 40 dias',
     dicasSoloVaso:
         'Use vaso raso, substrato leve e irrigação regular sem encharcamento.',
+    imageUrl: 'assets/hortalicas/rucula.jpg',
   ),
   HortalicaCatalogo(
     id: 'pepino',
@@ -233,6 +114,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '20 °C a 28 °C',
     tempoColheita: '50 a 70 dias',
     dicasSoloVaso: 'Use vaso de pelo menos 15 litros, substrato fértil e tutor resistente.',
+    imageUrl: 'assets/hortalicas/pepino.jpg',
   ),
   HortalicaCatalogo(
     id: 'beterraba',
@@ -246,6 +128,7 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '15 °C a 24 °C',
     tempoColheita: '55 a 70 dias',
     dicasSoloVaso: 'Use vaso profundo com solo solto, rico e sem pedras.',
+    imageUrl: 'assets/hortalicas/beterraba.jpg',
   ),
   HortalicaCatalogo(
     id: 'cebolinha',
@@ -259,5 +142,154 @@ const catalogoHortalicas = <HortalicaCatalogo>[
     temperatura: '15 °C a 25 °C',
     tempoColheita: '30 a 45 dias',
     dicasSoloVaso: 'Use vaso com drenagem, substrato leve e irrigação regular.',
+    imageUrl: 'assets/hortalicas/cebolinha.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'couve',
+    nomePopular: 'Couve',
+    nomeCientifico: 'Brassica oleracea var. acephala',
+    descricao: 'Folhosa resistente, com folhas que podem ser colhidas aos poucos durante o crescimento.',
+    categoria: CategoriaHortalica.folhas,
+    dificuldade: NivelDificuldade.facil,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 4 a 6 horas.',
+    temperatura: '15 °C a 25 °C',
+    tempoColheita: '60 a 90 dias',
+    dicasSoloVaso:
+        'Use vaso profundo, solo fértil e mantenha a umidade sem encharcar.',
+    imageUrl: 'assets/hortalicas/couve.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'espinafre',
+    nomePopular: 'Espinafre',
+    nomeCientifico: 'Spinacia oleracea',
+    descricao: 'Folhosa de ciclo curto que prefere temperaturas amenas e solo sempre levemente úmido.',
+    categoria: CategoriaHortalica.folhas,
+    dificuldade: NivelDificuldade.facil,
+    ambientes: [AmbienteCultivo.indoor, AmbienteCultivo.externo],
+    luminosidade: 'Sol suave ou meia-sombra por 4 a 6 horas.',
+    temperatura: '10 °C a 22 °C',
+    tempoColheita: '40 a 60 dias',
+    dicasSoloVaso: 'Plante em vaso com pelo menos 20 cm de profundidade e substrato rico em matéria orgânica.',
+    imageUrl: 'assets/hortalicas/espinafre.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'acelga',
+    nomePopular: 'Acelga',
+    nomeCientifico: 'Beta vulgaris var. cicla',
+    descricao: 'Folhosa de talos coloridos que permite colher folhas externas sem retirar a planta toda.',
+    categoria: CategoriaHortalica.folhas,
+    dificuldade: NivelDificuldade.facil,
+    ambientes: [AmbienteCultivo.indoor, AmbienteCultivo.externo],
+    luminosidade: 'Sol suave ou luz indireta intensa por 4 a 6 horas.',
+    temperatura: '15 °C a 25 °C',
+    tempoColheita: '50 a 70 dias',
+    dicasSoloVaso: 'Prefira recipiente fundo, solo fértil e regas regulares.',
+    imageUrl: 'assets/hortalicas/acelga.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'brocolis',
+    nomePopular: 'Brócolis',
+    nomeCientifico: 'Brassica oleracea var. italica',
+    descricao: 'Hortaliça de clima ameno que forma uma cabeça central com brotos laterais comestíveis.',
+    categoria: CategoriaHortalica.folhas,
+    dificuldade: NivelDificuldade.medio,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 5 a 6 horas.',
+    temperatura: '15 °C a 22 °C',
+    tempoColheita: '70 a 100 dias',
+    dicasSoloVaso:
+        'Cultive em recipiente grande, com solo fértil e boa drenagem.',
+    imageUrl: 'assets/hortalicas/brocolis.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'couve-flor',
+    nomePopular: 'Couve-flor',
+    nomeCientifico: 'Brassica oleracea var. botrytis',
+    descricao:
+        'Hortaliça de clima ameno que desenvolve uma cabeça compacta e clara.',
+    categoria: CategoriaHortalica.folhas,
+    dificuldade: NivelDificuldade.avancado,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 5 a 6 horas.',
+    temperatura: '15 °C a 22 °C',
+    tempoColheita: '80 a 120 dias',
+    dicasSoloVaso:
+        'Precisa de vaso amplo, solo fértil e umidade constante sem encharcar.',
+    imageUrl: 'assets/hortalicas/couve-flor.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'abobrinha',
+    nomePopular: 'Abobrinha',
+    nomeCientifico: 'Cucurbita pepo',
+    descricao: 'Planta produtiva de crescimento amplo, que dá frutos jovens em períodos quentes.',
+    categoria: CategoriaHortalica.frutos,
+    dificuldade: NivelDificuldade.facil,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 6 a 8 horas.',
+    temperatura: '18 °C a 30 °C',
+    tempoColheita: '45 a 60 dias',
+    dicasSoloVaso:
+        'Use recipiente grande, substrato fértil e espaço para os ramos.',
+    imageUrl: 'assets/hortalicas/abobrinha.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'pimentao',
+    nomePopular: 'Pimentão',
+    nomeCientifico: 'Capsicum annuum',
+    descricao: 'Planta de frutos coloridos que pode ser cultivada em vasos ensolarados.',
+    categoria: CategoriaHortalica.frutos,
+    dificuldade: NivelDificuldade.medio,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 6 a 8 horas.',
+    temperatura: '20 °C a 30 °C',
+    tempoColheita: '90 a 120 dias',
+    dicasSoloVaso:
+        'Escolha vaso de pelo menos 15 litros, com solo fértil e tutor.',
+    imageUrl: 'assets/hortalicas/pimentao.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'quiabo',
+    nomePopular: 'Quiabo',
+    nomeCientifico: 'Abelmoschus esculentus',
+    descricao:
+        'Planta de clima quente que produz vagens tenras ao longo da estação.',
+    categoria: CategoriaHortalica.frutos,
+    dificuldade: NivelDificuldade.facil,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 6 horas ou mais.',
+    temperatura: '22 °C a 35 °C',
+    tempoColheita: '50 a 70 dias',
+    dicasSoloVaso: 'Cultive em vaso fundo, com solo fértil e regas regulares.',
+    imageUrl: 'assets/hortalicas/quiabo.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'rabanete',
+    nomePopular: 'Rabanete',
+    nomeCientifico: 'Raphanus sativus',
+    descricao: 'Raiz de ciclo rápido, ideal para iniciantes e para cultivo em recipientes.',
+    categoria: CategoriaHortalica.raizes,
+    dificuldade: NivelDificuldade.facil,
+    ambientes: [AmbienteCultivo.indoor, AmbienteCultivo.externo],
+    luminosidade: 'Sol suave por 4 a 6 horas.',
+    temperatura: '10 °C a 22 °C',
+    tempoColheita: '25 a 40 dias',
+    dicasSoloVaso: 'Use vaso raso, solo solto e regue com frequência para evitar rachaduras.',
+    imageUrl: 'assets/hortalicas/rabanete.jpg',
+  ),
+  HortalicaCatalogo(
+    id: 'alho',
+    nomePopular: 'Alho',
+    nomeCientifico: 'Allium sativum',
+    descricao: 'Bulbo aromático que pode ser plantado em casa usando dentes saudáveis.',
+    categoria: CategoriaHortalica.raizes,
+    dificuldade: NivelDificuldade.medio,
+    ambientes: [AmbienteCultivo.externo],
+    luminosidade: 'Sol direto por 6 horas ou mais.',
+    temperatura: '13 °C a 24 °C',
+    tempoColheita: '120 a 180 dias',
+    dicasSoloVaso:
+        'Use vaso profundo e solo leve, bem drenado e sem excesso de água.',
+    imageUrl: 'assets/hortalicas/alho.jpg',
   ),
 ];

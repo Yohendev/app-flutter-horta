@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart'; // importanto .env.example
+
 import 'controllers/catalogo_controller.dart';
-import 'data/catalogo_hortalicas.dart';
+import 'modelos/hortalica_catalogo.dart';
 import 'modelos_horta.dart';
 import 'widgets/catalogo_widgets.dart';
 import 'services/gemini_plant_service.dart';
 import 'controllers/diagnostico_controller.dart';
-
 
 part 'app/horta_app.dart';
 part 'shell/garden_shell.dart';

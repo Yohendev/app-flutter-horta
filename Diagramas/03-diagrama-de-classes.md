@@ -1,6 +1,6 @@
 # Diagrama de classes - Horta
 
-Os modelos estão em [modelos_horta.dart](../lib/modelos_horta.dart). O app mantém os objetos em memória durante a sessão. Os identificadores são UUID v4 armazenados como `String`, e `dataPlantio` guarda uma data civil em `DateTime` à meia-noite local. A confiança é uma proporção entre 0 e 1. O scanner de demonstração usa uma URI simbólica e valores fictícios de confiança e severidade.
+Os modelos do domínio da horta estão em [modelos_horta.dart](../lib/modelos_horta.dart), e o modelo do catálogo está em [hortalica_catalogo.dart](../lib/modelos/hortalica_catalogo.dart). O app mantém os objetos em memória durante a sessão. Os identificadores são UUID v4 armazenados como `String`, e `dataPlantio` guarda uma data civil em `DateTime` à meia-noite local. A confiança é uma proporção entre 0 e 1. O scanner de demonstração usa uma URI simbólica e valores fictícios de confiança e severidade.
 
 ```plantuml
 @startuml

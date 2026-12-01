@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../controllers/catalogo_controller.dart';
-import '../data/catalogo_hortalicas.dart';
+import '../modelos/hortalica_catalogo.dart';
 import '../widgets/catalog_image.dart';
 
 typedef CultivarCatalogo = void Function(HortalicaCatalogo hortalica);

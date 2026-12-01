@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'catalogo_hortalicas.dart';
+import '../modelos/hortalica_catalogo.dart';
 
 class CatalogoApiService {
   CatalogoApiService({http.Client? client}) : _client = client ?? http.Client();
@@ -21,6 +22,16 @@ class CatalogoApiService {
     'pepino': 'cucumber',
     'beterraba': 'beetroot',
     'cebolinha': 'chives',
+    'couve': 'kale',
+    'espinafre': 'spinach',
+    'acelga': 'swiss-chard',
+    'brocolis': 'broccoli',
+    'couve-flor': 'cauliflower',
+    'abobrinha': 'zucchini',
+    'pimentao': 'bell-pepper',
+    'quiabo': 'okra',
+    'rabanete': 'radish',
+    'alho': 'garlic',
   };
 
   Future<List<HortalicaCatalogo>> carregarCatalogoInicial(

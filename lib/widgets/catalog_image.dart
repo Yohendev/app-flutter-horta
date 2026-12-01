@@ -33,6 +33,8 @@ class CatalogImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final image = imageUrl;
+
     return Container(
       height: height,
       width: double.infinity,
@@ -42,10 +44,18 @@ class CatalogImage extends StatelessWidget {
         color: const Color(0xFFEAF1E4),
         borderRadius: BorderRadius.circular(borderRadius),
       ),
-      child: imageUrl == null
+      child: image == null
           ? _placeholder()
+          : image.startsWith('assets/')
+          ? Image.asset(
+              image,
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: height,
+              errorBuilder: (_, _, _) => _placeholder(),
+            )
           : Image.network(
-              imageUrl!,
+              image,
               fit: BoxFit.cover,
               width: double.infinity,
               height: height,

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/catalogo_api_service.dart';
 import '../data/catalogo_hortalicas.dart';
+import '../modelos/hortalica_catalogo.dart';
 
 class CatalogoController extends ChangeNotifier {
   CatalogoController({CatalogoApiService? apiService})
@@ -30,7 +31,7 @@ class CatalogoController extends ChangeNotifier {
   bool get buscando => _buscando;
   String? get erroBusca => _erroBusca;
   List<HortalicaCatalogo> get catalogoExibido =>
-      List.unmodifiable(_hortalicas.values.take(10));
+      List.unmodifiable(_hortalicas.values);
 
   HortalicaCatalogo? hortalicaPorId(String? id) => _hortalicas[id];
 
@@ -63,9 +64,12 @@ class CatalogoController extends ChangeNotifier {
 
     final locais = catalogoExibido
         .where((item) {
-          return consulta.isEmpty ||
-              item.nome.toLowerCase().contains(consulta) ||
-              item.nomeCientifico.toLowerCase().contains(consulta);
+          final termoNormalizado = normalizarBuscaHortalica(consulta);
+          return termoNormalizado.isEmpty ||
+              normalizarBuscaHortalica(item.nome).contains(termoNormalizado) ||
+              normalizarBuscaHortalica(item.nomeCientifico)
+                  .contains(termoNormalizado) ||
+              item.id.contains(termoNormalizado);
         })
         .map((item) => item.id);
 
@@ -86,10 +90,7 @@ class CatalogoController extends ChangeNotifier {
       for (final item in remotos) {
         _hortalicas[item.id] = item;
       }
-      _idsBusca = {
-        ...locais,
-        ...remotos.map((item) => item.id),
-      }.take(10).toList();
+      _idsBusca = {...locais, ...remotos.map((item) => item.id)}.toList();
     } catch (_) {
       if (_descartado || busca != _buscaAtual) return;
       _erroBusca =
