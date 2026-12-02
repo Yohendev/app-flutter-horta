@@ -302,9 +302,23 @@ class _GardenShellState extends State<GardenShell> {
       );
       return;
     }
+    var doencasArtigos = <String>[];
+    try {
+      final conteudo = await ConteudoGuiaRepository().carregar();
+      doencasArtigos = conteudo.categoriasDiagnostico
+          .expand((cat) => cat.problemas)
+          .map((p) => p.titulo)
+          .toList();
+    } catch (_) {}
+    if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ScannerPage(planta: planta, deficiencia: _deficiencia),
+        builder: (_) => ScannerPage(
+          planta: planta,
+          deficiencia: _deficiencia,
+          doencasArtigos: doencasArtigos,
+          urlServidorIA: _preferenciasController.urlServidorIA,
+        ),
       ),
     );
     if (mounted) setState(() {});

@@ -62,7 +62,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - .env
     - assets/hortalicas/
     - assets/conteudo_guia/
 

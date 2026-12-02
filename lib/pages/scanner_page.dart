@@ -1,25 +1,31 @@
 part of '../main.dart';
 
-/// Tela de diagnóstico visual por escaneamento de folha.
+/// Tela de diagnóstico visual por escaneamento de folha (câmera ou galeria).
 class ScannerPage extends StatefulWidget {
   const ScannerPage({
     super.key,
     required this.planta,
     required this.deficiencia,
     this.doencasArtigos = const [],
+    this.urlServidorIA,
+    this.aiService,
   });
 
   final Planta planta;
   final Deficiencia deficiencia;
   final List<String> doencasArtigos;
+  final String? urlServidorIA;
+  final PlantAiApiService? aiService;
 
   @override
   State<ScannerPage> createState() => _ScannerPageState();
 }
 
 class _ScannerPageState extends State<ScannerPage> {
-  final GeminiPlantService _geminiService = GeminiPlantService();
+  late final PlantAiApiService _aiService =
+      widget.aiService ?? PlantAiApiService(baseUrl: widget.urlServidorIA);
   final DiagnosticoController _diagnosticoController = DiagnosticoController();
+  final ImagePicker _imagePicker = ImagePicker();
 
   Future<XFile?> Function()? _capturarFotoCallback;
   Diagnostico? _diagnostico;
@@ -46,38 +52,7 @@ class _ScannerPageState extends State<ScannerPage> {
         return;
       }
 
-      final listaDoencas = widget.doencasArtigos.isNotEmpty
-          ? widget.doencasArtigos
-          : [widget.deficiencia.nome];
-
-      final resultadoIA = await _geminiService.analisarPlanta(
-        foto,
-        listaDoencas,
-      );
-
-      if (!mounted) return;
-
-      final decisao = _diagnosticoController.avaliarResultado(
-        resultadoIA,
-        listaDoencas,
-      );
-
-      switch (decisao.acao) {
-        case AcaoDiagnostico.abrirPopupDoenca:
-          await _mostrarPopupDoencaReconhecida(
-            decisao.doencaCorrespondente!,
-            foto.path,
-          );
-          break;
-
-        case AcaoDiagnostico.pedirNovaFoto:
-          await _mostrarDialogoNovaFoto(decisao.mensagem);
-          break;
-
-        case AcaoDiagnostico.avisoNaoReconhecida:
-          await _mostrarAvisoNaoReconhecida(decisao.mensagem);
-          break;
-      }
+      await _analisarFoto(foto);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -87,6 +62,68 @@ class _ScannerPageState extends State<ScannerPage> {
       if (mounted) {
         setState(() => _analisando = false);
       }
+    }
+  }
+
+  Future<void> _escolherDaGaleria() async {
+    if (_diagnostico != null || _analisando || !widget.planta.podeEscanear) {
+      return;
+    }
+    try {
+      final foto = await _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1600,
+        imageQuality: 85,
+      );
+      if (!mounted || foto == null) return;
+      setState(() => _analisando = true);
+      await _analisarFoto(foto);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Erro ao abrir a galeria: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _analisando = false);
+      }
+    }
+  }
+
+  Future<void> _analisarFoto(XFile foto) async {
+    final listaDoencas = widget.doencasArtigos.isNotEmpty
+        ? widget.doencasArtigos
+        : [widget.deficiencia.nome];
+
+    final resultadoIA = await _aiService.analisarPlanta(
+      foto,
+      listaDoencas,
+      plantaNome: widget.planta.especie.nomePopular,
+    );
+
+    if (!mounted) return;
+
+    final decisao = _diagnosticoController.avaliarResultado(
+      resultadoIA,
+      listaDoencas,
+    );
+
+    switch (decisao.acao) {
+      case AcaoDiagnostico.abrirPopupDoenca:
+        await _mostrarPopupDoencaReconhecida(
+          decisao.doencaCorrespondente!,
+          foto.path,
+          resultadoIA,
+        );
+        break;
+
+      case AcaoDiagnostico.pedirNovaFoto:
+        await _mostrarDialogoNovaFoto(decisao.mensagem);
+        break;
+
+      case AcaoDiagnostico.avisoNaoReconhecida:
+        await _mostrarAvisoNaoReconhecida(decisao.mensagem);
+        break;
     }
   }
 
@@ -148,13 +185,15 @@ class _ScannerPageState extends State<ScannerPage> {
   Future<void> _mostrarPopupDoencaReconhecida(
     String nomeDoenca,
     String caminhoFoto,
+    ResultadoAnalise resultadoIA,
   ) async {
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(nomeDoenca),
-        content: const Text(
-          'Doença reconhecida de acordo com os artigos listados no app.',
+        content: Text(
+          resultadoIA.resumo ??
+              'Doença reconhecida de acordo com os artigos listados no app.',
         ),
         actions: [
           TextButton(
@@ -164,7 +203,11 @@ class _ScannerPageState extends State<ScannerPage> {
           FilledButton(
             onPressed: () {
               Navigator.pop(dialogContext);
-              _confirmarDiagnosticoNoEstado(nomeDoenca, caminhoFoto);
+              _confirmarDiagnosticoNoEstado(
+                nomeDoenca,
+                caminhoFoto,
+                resultadoIA,
+              );
             },
             child: const Text('Ver diagnóstico'),
           ),
@@ -173,7 +216,11 @@ class _ScannerPageState extends State<ScannerPage> {
     );
   }
 
-  void _confirmarDiagnosticoNoEstado(String nomeDoenca, String caminhoFoto) {
+  void _confirmarDiagnosticoNoEstado(
+    String nomeDoenca,
+    String caminhoFoto,
+    ResultadoAnalise resultadoIA,
+  ) {
     final agora = DateTime.now();
     final diagnostico = widget.planta.iniciarDiagnostico(
       realizadoEm: agora,
@@ -181,13 +228,27 @@ class _ScannerPageState extends State<ScannerPage> {
       capturadaEm: agora,
     );
 
+    final severidade = switch (resultadoIA.severidade) {
+      'grave' => Severidade.grave,
+      'moderada' => Severidade.moderada,
+      _ => Severidade.leve,
+    };
+
+    final deficienciaDetectada = Deficiencia(
+      nome: nomeDoenca,
+      sintomas:
+          resultadoIA.resumo ??
+          'Alteração identificada na folha durante o escaneamento.',
+    );
+
     diagnostico.adicionarAchado(
-      confianca: 0.85,
-      severidade: Severidade.leve,
+      confianca: resultadoIA.confianca ?? 0.85,
+      severidade: severidade,
       recomendacao:
+          resultadoIA.recomendacao ??
           'Consulte o artigo de "$nomeDoenca" para o manejo completo.\n'
-          'Remova folhas muito comprometidas e evite molhar a folhagem.',
-      deficiencia: widget.deficiencia,
+              'Remova folhas muito comprometidas e evite molhar a folhagem.',
+      deficiencia: deficienciaDetectada,
     );
 
     diagnostico.finalizar(
@@ -255,6 +316,7 @@ class _ScannerPageState extends State<ScannerPage> {
           children: [
             _ScannerView(
               onScan: _scan,
+              onPickGallery: _escolherDaGaleria,
               onRegisterCapture: (callback) {
                 _capturarFotoCallback = callback;
               },
@@ -279,10 +341,12 @@ class _ScannerPageState extends State<ScannerPage> {
 class _ScannerView extends StatefulWidget {
   const _ScannerView({
     required this.onScan,
+    required this.onPickGallery,
     required this.onRegisterCapture,
   });
 
   final VoidCallback onScan;
+  final VoidCallback onPickGallery;
   final void Function(Future<XFile?> Function() captureFn) onRegisterCapture;
 
   @override
@@ -402,12 +466,18 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
       ),
       const Positioned(
         top: 21,
-        left: 0,
-        right: 0,
-        child: Text(
-          'Diagnóstico da planta',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17),
+        left: 72,
+        right: 72,
+        child: IgnorePointer(
+          child: Text(
+            'Diagnóstico da planta',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w800,
+              fontSize: 17,
+            ),
+          ),
         ),
       ),
       Positioned(
@@ -458,21 +528,40 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
               ),
             ),
             const SizedBox(height: 17),
-            GestureDetector(
-              key: const ValueKey('scan-leaf'),
-              onTap: widget.onScan,
-              child: Container(
-                width: 72,
-                height: 72,
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white, width: 3),
-                  shape: BoxShape.circle,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Tooltip(
+                  message: 'Escolher foto da galeria',
+                  child: _ScannerCircle(
+                    key: const ValueKey('pick-gallery'),
+                    icon: Icons.photo_library_outlined,
+                    onTap: widget.onPickGallery,
+                  ),
                 ),
-                child: const DecoratedBox(
-                  decoration: BoxDecoration(color: _yellow, shape: BoxShape.circle),
+                const SizedBox(width: 28),
+                GestureDetector(
+                  key: const ValueKey('scan-leaf'),
+                  onTap: widget.onScan,
+                  child: Container(
+                    width: 72,
+                    height: 72,
+                    padding: const EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white, width: 3),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: _yellow,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(width: 28),
+                const SizedBox(width: 44, height: 44),
+              ],
             ),
           ],
         ),
@@ -521,7 +610,7 @@ class _ScannerViewState extends State<_ScannerView> with WidgetsBindingObserver 
 }
 
 class _ScannerCircle extends StatelessWidget {
-  const _ScannerCircle({required this.icon, required this.onTap});
+  const _ScannerCircle({super.key, required this.icon, required this.onTap});
 
   final IconData icon;
   final VoidCallback onTap;

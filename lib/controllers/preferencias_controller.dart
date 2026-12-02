@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../services/plant_ai_api_service.dart';
+
 /// Preferências de lembretes de cuidado configuráveis pelo usuário.
 class ConfiguracaoLembretes {
   const ConfiguracaoLembretes({
@@ -66,6 +68,7 @@ class PreferenciasController extends ChangeNotifier {
   String _nivelExperiencia = 'Jardineira iniciante';
   String _localCultivo = 'Horta de apartamento';
   String _nomeHorta = 'Sua horta';
+  String _urlServidorIA = defaultAiApiUrl;
   ConfiguracaoLembretes _lembretes = const ConfiguracaoLembretes();
 
   String get nomeJardineiro => _nomeJardineiro;
@@ -73,6 +76,7 @@ class PreferenciasController extends ChangeNotifier {
   String get nivelExperiencia => _nivelExperiencia;
   String get localCultivo => _localCultivo;
   String get nomeHorta => _nomeHorta;
+  String get urlServidorIA => _urlServidorIA;
   ConfiguracaoLembretes get lembretes => _lembretes;
 
   void atualizarPerfil({
@@ -80,6 +84,7 @@ class PreferenciasController extends ChangeNotifier {
     String? nivelExperiencia,
     String? localCultivo,
     String? nomeHorta,
+    String? urlServidorIA,
   }) {
     if (nomeJardineiro != null && nomeJardineiro.trim().isNotEmpty) {
       _nomeJardineiro = nomeJardineiro.trim();
@@ -92,6 +97,9 @@ class PreferenciasController extends ChangeNotifier {
     }
     if (nomeHorta != null && nomeHorta.trim().isNotEmpty) {
       _nomeHorta = nomeHorta.trim();
+    }
+    if (urlServidorIA != null) {
+      _urlServidorIA = urlServidorIA.trim();
     }
     notifyListeners();
   }
@@ -106,6 +114,7 @@ class PreferenciasController extends ChangeNotifier {
     'nivelExperiencia': _nivelExperiencia,
     'localCultivo': _localCultivo,
     'nomeHorta': _nomeHorta,
+    'urlServidorIA': _urlServidorIA,
     'lembretes': _lembretes.toJson(),
   };
 
@@ -115,6 +124,8 @@ class PreferenciasController extends ChangeNotifier {
         json['nivelExperiencia'] as String? ?? _nivelExperiencia;
     _localCultivo = json['localCultivo'] as String? ?? _localCultivo;
     _nomeHorta = json['nomeHorta'] as String? ?? _nomeHorta;
+    final url = json['urlServidorIA'];
+    if (url is String && url.trim().isNotEmpty) _urlServidorIA = url.trim();
     final lembretesJson = json['lembretes'];
     if (lembretesJson is Map<String, dynamic>) {
       _lembretes = ConfiguracaoLembretes.fromJson(lembretesJson);

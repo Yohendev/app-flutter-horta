@@ -29,6 +29,7 @@ class ProfilePage extends StatelessWidget {
     var nome = preferencias.nomeJardineiro;
     var horta = preferencias.nomeHorta;
     var local = preferencias.localCultivo;
+    var urlIA = preferencias.urlServidorIA;
     var nivel = preferencias.nivelExperiencia;
     const niveis = [
       'Jardineira iniciante',
@@ -135,6 +136,22 @@ class ProfilePage extends StatelessWidget {
                     if (v != null) setModalState(() => nivel = v);
                   },
                 ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  initialValue: urlIA,
+                  keyboardType: TextInputType.url,
+                  onChanged: (v) => urlIA = v,
+                  decoration: InputDecoration(
+                    labelText: 'URL do servidor de IA',
+                    hintText: 'https://horta-ia-api.onrender.com',
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
@@ -167,6 +184,7 @@ class ProfilePage extends StatelessWidget {
         nomeHorta: horta,
         localCultivo: local,
         nivelExperiencia: nivel,
+        urlServidorIA: urlIA,
       );
     }
   }

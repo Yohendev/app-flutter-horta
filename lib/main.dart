@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart'; // importanto .env.example
+import 'package:image_picker/image_picker.dart';
 
 import 'controllers/catalogo_controller.dart';
 import 'controllers/diario_controller.dart';
@@ -15,7 +15,8 @@ import 'widgets/explorador_diagnostico_sheet.dart';
 import 'widgets/central_lembretes_sheet.dart';
 import 'widgets/calculadora_botanica_sheet.dart';
 import 'widgets/backup_restore_sheet.dart';
-import 'services/gemini_plant_service.dart';
+import 'services/plant_ai_api_service.dart';
+import 'services/resultado_analise.dart';
 import 'services/horta_storage_service.dart';
 import 'controllers/diagnostico_controller.dart';
 
@@ -38,8 +39,7 @@ const _peach = Color(0xFFF6A882);
 const _ink = Color(0xFF23352B);
 const _canvas = Color(0xFFF8F8F3);
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env', isOptional: true);
   runApp(const HortaApp());
 }
