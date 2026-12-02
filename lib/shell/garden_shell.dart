@@ -13,6 +13,8 @@ class _GardenShellState extends State<GardenShell> {
   int _currentIndex = 0;
   final CatalogoController _catalogoController = CatalogoController();
   final DiarioController _diarioController = DiarioController();
+  final PreferenciasController _preferenciasController =
+      PreferenciasController();
   late final _jardineiro = Jardineiro(
     nome: 'Júlia Martins',
     email: 'julia@example.com',
@@ -28,6 +30,7 @@ class _GardenShellState extends State<GardenShell> {
   void dispose() {
     _catalogoController.dispose();
     _diarioController.dispose();
+    _preferenciasController.dispose();
     super.dispose();
   }
 
@@ -140,6 +143,58 @@ class _GardenShellState extends State<GardenShell> {
     if (mounted) setState(() {});
   }
 
+  int get _pendenciasRega => _horta.plantasAtivas
+      .where(
+        (p) => p.tarefas.any(
+          (t) =>
+              t.tipo == TipoCuidado.rega && t.status == StatusTarefa.pendente,
+        ),
+      )
+      .length;
+
+  void _regarPlanta(Planta planta) {
+    final rega = planta.tarefas.firstWhere(
+      (t) => t.tipo == TipoCuidado.rega,
+    );
+    _atualizarCuidado(rega, true);
+  }
+
+  void _regarTodasPendentes() {
+    for (final planta in _horta.plantasAtivas) {
+      for (final tarefa in planta.tarefas) {
+        if (tarefa.tipo == TipoCuidado.rega &&
+            tarefa.status == StatusTarefa.pendente) {
+          _atualizarCuidado(tarefa, true);
+        }
+      }
+    }
+  }
+
+  Future<void> _abrirLembretes() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => CentralLembretesSheet(
+        plantasPendentes: _horta.plantasAtivas.toList(),
+        preferencias: _preferenciasController,
+        onRegarPlanta: _regarPlanta,
+        onRegarTodas: _regarTodasPendentes,
+        onAbrirCalendario: _abrirCalendario,
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _abrirCalculadora() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const CalculadoraBotanicaSheet(),
+    );
+  }
+
   // Navega para a página de escaneamento de folhas/plantas
   Future<void> _openScanner(Planta planta) async {
     if (!planta.podeEscanear) {
@@ -208,71 +263,98 @@ class _GardenShellState extends State<GardenShell> {
       catalogoController: _catalogoController,
       onOpenCatalog: _abrirFichaCatalogo,
       onOpenCalendar: _abrirCalendario,
+      onOpenReminders: _abrirLembretes,
+      pendenciasRega: _pendenciasRega,
+      nomeUsuario: _preferenciasController.nomeJardineiro,
+      nomeHorta: _preferenciasController.nomeHorta,
     );
+  }
+
+  int _maiorTempoCultivo(List<Planta> plantas) {
+    var maior = 0;
+    for (final p in plantas) {
+      final dias = _diasDeCultivo(p);
+      if (dias > maior) maior = dias;
+    }
+    return maior;
   }
 
   @override
   Widget build(BuildContext context) {
-    final plantas = _horta.plantasAtivas.toList();
-    final planta = plantas.contains(_plantaEmDestaque)
-        ? _plantaEmDestaque
-        : plantas.lastOrNull;
-    final pages = [
-      if (planta != null)
-        _inicioComPlanta(planta)
-      else
-        ListView(
-          padding: const EdgeInsets.fromLTRB(22, 20, 22, 110),
-          children: [
-            const Text('Nenhuma planta no cultivo ativo.'),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: _adicionarPlanta,
-              child: const Text('Adicionar planta'),
+    return ListenableBuilder(
+      listenable: _preferenciasController,
+      builder: (_, _) {
+        final plantas = _horta.plantasAtivas.toList();
+        final planta = plantas.contains(_plantaEmDestaque)
+            ? _plantaEmDestaque
+            : plantas.lastOrNull;
+        final pages = [
+          if (planta != null)
+            _inicioComPlanta(planta)
+          else
+            ListView(
+              padding: const EdgeInsets.fromLTRB(22, 20, 22, 110),
+              children: [
+                const Text('Nenhuma planta no cultivo ativo.'),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: _adicionarPlanta,
+                  child: const Text('Adicionar planta'),
+                ),
+                const SizedBox(height: 28),
+                SecaoCatalogoHortalicas(
+                  controller: _catalogoController,
+                  onOpen: _abrirFichaCatalogo,
+                ),
+              ],
             ),
-            const SizedBox(height: 28),
-            SecaoCatalogoHortalicas(
-              controller: _catalogoController,
-              onOpen: _abrirFichaCatalogo,
+          PlantsPage(
+            plantas: plantas,
+            onOpenPlant: _openPlant,
+            onOpenHome: () => _selecionarAba(0),
+            onAddCustomPlant: _adicionarPlanta,
+            catalogoController: _catalogoController,
+            onCultivarCatalogo: _adicionarCatalogo,
+            onOpenCatalogo: _abrirFichaCatalogo,
+          ),
+          const CareGuidePage(),
+          ListenableBuilder(
+            listenable: _diarioController,
+            builder: (_, _) => ProfilePage(
+              jardineiro: _jardineiro,
+              plantasAtivas: plantas.length,
+              diasCultivando: _maiorTempoCultivo(plantas),
+              registrosDiario: _diarioController.registros.length,
+              preferencias: _preferenciasController,
+              onOpenCalendar: _abrirCalendario,
+              onOpenReminders: _abrirLembretes,
+              onOpenCalculator: _abrirCalculadora,
             ),
-          ],
-        ),
-      PlantsPage(
-        plantas: plantas,
-        onOpenPlant: _openPlant,
-        onOpenHome: () => _selecionarAba(0),
-        onAddCustomPlant: _adicionarPlanta,
-        catalogoController: _catalogoController,
-        onCultivarCatalogo: _adicionarCatalogo,
-        onOpenCatalogo: _abrirFichaCatalogo,
-      ),
-      const CareGuidePage(),
-      ProfilePage(
-        jardineiro: _jardineiro,
-        plantasAtivas: plantas.length,
-        onOpenCalendar: _abrirCalendario,
-      ),
-    ];
+          ),
+        ];
 
-    return Scaffold(
-      body: SafeArea(child: pages[_currentIndex]),
-      // Botão flutuante centralizado na barra de navegação (Scanner)
-      floatingActionButton: planta != null
-          ? FloatingActionButton(
-              heroTag: 'scanner',
-              onPressed: () => _openScanner(planta),
-              elevation: 1,
-              backgroundColor: _sage,
-              foregroundColor: Colors.white,
-              shape: const CircleBorder(),
-              child: const Icon(Icons.document_scanner_outlined, size: 25),
-            )
-          : null,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: _GardenNavigation(
-        selectedIndex: _currentIndex,
-        onSelected: _selecionarAba,
-      ),
+        return Scaffold(
+          body: SafeArea(child: pages[_currentIndex]),
+          // Botão flutuante centralizado na barra de navegação (Scanner)
+          floatingActionButton: planta != null
+              ? FloatingActionButton(
+                  heroTag: 'scanner',
+                  onPressed: () => _openScanner(planta),
+                  elevation: 1,
+                  backgroundColor: _sage,
+                  foregroundColor: Colors.white,
+                  shape: const CircleBorder(),
+                  child: const Icon(Icons.document_scanner_outlined, size: 25),
+                )
+              : null,
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
+          bottomNavigationBar: _GardenNavigation(
+            selectedIndex: _currentIndex,
+            onSelected: _selecionarAba,
+          ),
+        );
+      },
     );
   }
 }

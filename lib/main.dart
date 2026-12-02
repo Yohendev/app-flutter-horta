@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart'; // importanto .env.example
 
 import 'controllers/catalogo_controller.dart';
 import 'controllers/diario_controller.dart';
+import 'controllers/preferencias_controller.dart';
 import 'data/conteudo_guia.dart';
 import 'modelos/hortalica_catalogo.dart';
 import 'modelos/conteudo_guia.dart';
@@ -11,6 +12,8 @@ import 'modelos_horta.dart';
 import 'widgets/catalogo_widgets.dart';
 import 'widgets/artigo_guia_sheet.dart';
 import 'widgets/explorador_diagnostico_sheet.dart';
+import 'widgets/central_lembretes_sheet.dart';
+import 'widgets/calculadora_botanica_sheet.dart';
 import 'services/gemini_plant_service.dart';
 import 'controllers/diagnostico_controller.dart';
 

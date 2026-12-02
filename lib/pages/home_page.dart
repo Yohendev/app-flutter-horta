@@ -15,6 +15,10 @@ class HomePage extends StatelessWidget {
     required this.catalogoController,
     required this.onOpenCatalog,
     this.onOpenCalendar,
+    this.onOpenReminders,
+    this.pendenciasRega = 0,
+    this.nomeUsuario,
+    this.nomeHorta,
   });
 
   final Planta planta;
@@ -28,6 +32,10 @@ class HomePage extends StatelessWidget {
   final CatalogoController catalogoController;
   final AbrirFichaCatalogo onOpenCatalog;
   final VoidCallback? onOpenCalendar;
+  final VoidCallback? onOpenReminders;
+  final int pendenciasRega;
+  final String? nomeUsuario;
+  final String? nomeHorta;
 
   @override
   Widget build(BuildContext context) {
@@ -50,17 +58,50 @@ class HomePage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Bom dia, ${planta.horta.jardineiro.nome.split(' ').first}',
+                          'Bom dia, ${(nomeUsuario ?? planta.horta.jardineiro.nome).split(' ').first}',
                           style: const TextStyle(fontSize: 13, color: Color(0xFF627168)),
                         ),
                         Text(
-                          planta.horta.nome,
+                          nomeHorta ?? planta.horta.nome,
                           style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
                         ),
                       ],
                     ),
                   ),
-                  _RoundIconButton(icon: Icons.notifications_none_rounded, onTap: () {}),
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      _RoundIconButton(
+                        icon: Icons.notifications_none_rounded,
+                        onTap: onOpenReminders ?? () {},
+                      ),
+                      if (pendenciasRega > 0)
+                        Positioned(
+                          right: -2,
+                          top: -2,
+                          child: IgnorePointer(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 2,
+                              ),
+                              decoration: const BoxDecoration(
+                                color: _coral,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                pendenciasRega > 9 ? '9+' : '$pendenciasRega',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ],
               ),
               const SizedBox(height: 25),
