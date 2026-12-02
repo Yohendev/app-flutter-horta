@@ -14,7 +14,9 @@ import 'widgets/artigo_guia_sheet.dart';
 import 'widgets/explorador_diagnostico_sheet.dart';
 import 'widgets/central_lembretes_sheet.dart';
 import 'widgets/calculadora_botanica_sheet.dart';
+import 'widgets/backup_restore_sheet.dart';
 import 'services/gemini_plant_service.dart';
+import 'services/horta_storage_service.dart';
 import 'controllers/diagnostico_controller.dart';
 
 part 'app/horta_app.dart';

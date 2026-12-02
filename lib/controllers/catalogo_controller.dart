@@ -127,6 +127,27 @@ class CatalogoController extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<String> exportarFavoritos() => List.unmodifiable(_favoritos);
+
+  Map<String, FaseCrescimento> exportarFases() => Map.unmodifiable(_fases);
+
+  void restaurarEstado({
+    required Iterable<String> emCultivo,
+    required Iterable<String> favoritos,
+    required Map<String, FaseCrescimento> fases,
+  }) {
+    _emCultivo
+      ..clear()
+      ..addAll(emCultivo);
+    _favoritos
+      ..clear()
+      ..addAll(favoritos.where((id) => !_emCultivo.contains(id)));
+    _fases
+      ..clear()
+      ..addAll(fases);
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     _descartado = true;

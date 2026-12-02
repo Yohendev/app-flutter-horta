@@ -248,6 +248,124 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
               const SizedBox(height: 25),
               DadosHortalica(hortalica: hortalica),
             ],
+            const SizedBox(height: 22),
+            _PrevisaoColheitaCard(
+              planta: planta,
+              estimativa: DiarioController.calcularEstimativaColheita(
+                planta,
+                hortalica,
+              ),
+              mesesSemeadura: hortalica?.mesesSemeadura,
+            ),
+            if (planta.diagnosticos.isNotEmpty ||
+                planta.tratamentos.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              const Text(
+                'Histórico de diagnósticos e tratamentos',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 10),
+              ...planta.diagnosticos.reversed.map(
+                (diag) => Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            diag.achados.isEmpty
+                                ? Icons.verified_outlined
+                                : Icons.medical_information_outlined,
+                            size: 18,
+                            color: diag.achados.isEmpty ? _sage : _coral,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              diag.achados.isEmpty
+                                  ? 'Análise sem deficiência'
+                                  : diag.achados.first.deficiencia.nome,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            _formatarData(diag.realizadoEm),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: Color(0xFF718078),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (diag.observacao.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          diag.observacao,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF5A6860),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              ...planta.tratamentos.reversed.map(
+                (trat) => Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEAF3E5),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.healing_outlined,
+                        size: 18,
+                        color: Color(0xFF56834B),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Tratamento registrado',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
+                              ),
+                            ),
+                            Text(
+                              trat.descricao,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        _formatarData(trat.registradoEm),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF566B5D),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),

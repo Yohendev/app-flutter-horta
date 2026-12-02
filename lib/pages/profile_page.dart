@@ -12,6 +12,7 @@ class ProfilePage extends StatelessWidget {
     this.onOpenCalendar,
     this.onOpenReminders,
     this.onOpenCalculator,
+    this.onOpenBackup,
   });
 
   final Jardineiro jardineiro;
@@ -22,6 +23,7 @@ class ProfilePage extends StatelessWidget {
   final VoidCallback? onOpenCalendar;
   final VoidCallback? onOpenReminders;
   final VoidCallback? onOpenCalculator;
+  final VoidCallback? onOpenBackup;
 
   Future<void> _abrirConfiguracoes(BuildContext context) async {
     var nome = preferencias.nomeJardineiro;
@@ -222,6 +224,11 @@ class ProfilePage extends StatelessWidget {
           icon: Icons.calculate_outlined,
           label: 'Calculadora botânica',
           onTap: onOpenCalculator,
+        ),
+        _ProfileOption(
+          icon: Icons.cloud_outlined,
+          label: 'Backup e restauração',
+          onTap: onOpenBackup,
         ),
         _ProfileOption(
           icon: Icons.settings_outlined,

@@ -15,11 +15,12 @@ class _GardenShellState extends State<GardenShell> {
   final DiarioController _diarioController = DiarioController();
   final PreferenciasController _preferenciasController =
       PreferenciasController();
+  final HortaStorageService _storageService = HortaStorageService();
   late final _jardineiro = Jardineiro(
     nome: 'Júlia Martins',
     email: 'julia@example.com',
   );
-  late final _horta = _jardineiro.criarHorta('Sua horta');
+  late Horta _horta = _jardineiro.criarHorta('Sua horta');
   Planta? _plantaEmDestaque;
   final _deficiencia = Deficiencia(
     nome: 'Possível falta de nitrogênio',
@@ -28,6 +29,9 @@ class _GardenShellState extends State<GardenShell> {
 
   @override
   void dispose() {
+    _catalogoController.removeListener(_persistirEstado);
+    _diarioController.removeListener(_persistirEstado);
+    _preferenciasController.removeListener(_persistirEstado);
     _catalogoController.dispose();
     _diarioController.dispose();
     _preferenciasController.dispose();
@@ -49,6 +53,76 @@ class _GardenShellState extends State<GardenShell> {
     if (_plantaEmDestaque != null) {
       _diarioController.inicializarExemplosSeVazio(_plantaEmDestaque!);
     }
+    _catalogoController.addListener(_persistirEstado);
+    _diarioController.addListener(_persistirEstado);
+    _preferenciasController.addListener(_persistirEstado);
+    _hidratarEstadoSalvo();
+  }
+
+  Future<void> _hidratarEstadoSalvo() async {
+    final salvo = await _storageService.carregarLocal();
+    if (!mounted || salvo == null) return;
+    _aplicarBackup(salvo);
+  }
+
+  String _criarJsonBackup() => _storageService.montarBackupJson(
+    plantasAtivas: _horta.plantasAtivas.toList(),
+    diario: _diarioController,
+    preferencias: _preferenciasController,
+    favoritos: _catalogoController.exportarFavoritos(),
+    fases: _catalogoController.exportarFases(),
+  );
+
+  void _persistirEstado() {
+    _storageService.salvarLocal(_criarJsonBackup());
+  }
+
+  bool _restaurarDeJson(String raw) {
+    final payload = _storageService.decodificarBackupJson(raw);
+    if (payload == null) return false;
+    _aplicarBackup(payload);
+    _persistirEstado();
+    return true;
+  }
+
+  void _aplicarBackup(HortaBackupPayload payload) {
+    final novaHorta = _jardineiro.criarHorta(
+      payload.preferencias['nomeHorta'] as String? ?? 'Sua horta',
+    );
+    final emCultivoIds = <String>{};
+    Planta? destaque;
+    final agora = DateTime.now();
+
+    for (final snap in payload.plantas) {
+      final especie = EspeciePlanta(
+        nomePopular: snap.nomePopular,
+        nomeCientifico: snap.nomeCientifico,
+        catalogoId: snap.catalogoId,
+      );
+      final planta = novaHorta.plantar(
+        apelido: snap.apelido,
+        dataPlantio: snap.dataPlantio,
+        especie: especie,
+      );
+      final rega = planta.agendarCuidado(TipoCuidado.rega, agora);
+      final luz = planta.agendarCuidado(TipoCuidado.luz, agora);
+      if (snap.regada) rega.concluir(agora);
+      if (snap.luzConcluida) luz.concluir(agora);
+      if (snap.catalogoId != null) emCultivoIds.add(snap.catalogoId!);
+      destaque = planta;
+    }
+
+    _preferenciasController.aplicarJson(payload.preferencias);
+    _diarioController.substituirTodos(payload.registrosDiario);
+    _catalogoController.restaurarEstado(
+      emCultivo: emCultivoIds,
+      favoritos: payload.favoritos,
+      fases: payload.fases,
+    );
+    setState(() {
+      _horta = novaHorta;
+      _plantaEmDestaque = destaque;
+    });
   }
 
   EspeciePlanta _especieDoCatalogo(HortalicaCatalogo hortalica) =>
@@ -81,6 +155,7 @@ class _GardenShellState extends State<GardenShell> {
     );
     if (!mounted || especie == null) return;
     setState(() => _plantar(dataPlantio: DateTime.now(), especie: especie));
+    _persistirEstado();
   }
 
   void _adicionarCatalogo(HortalicaCatalogo hortalica) {
@@ -92,6 +167,7 @@ class _GardenShellState extends State<GardenShell> {
       );
       _catalogoController.marcarEmCultivo(hortalica.id);
     });
+    _persistirEstado();
   }
 
   Future<void> _abrirFichaCatalogo(HortalicaCatalogo hortalica) async {
@@ -127,6 +203,7 @@ class _GardenShellState extends State<GardenShell> {
     setState(() {
       _plantaEmDestaque = tarefa.planta;
     });
+    _persistirEstado();
   }
 
   Future<void> _abrirCalendario({Planta? planta}) async {
@@ -193,6 +270,26 @@ class _GardenShellState extends State<GardenShell> {
       backgroundColor: Colors.transparent,
       builder: (_) => const CalculadoraBotanicaSheet(),
     );
+  }
+
+  Future<void> _abrirBackup() async {
+    final restaurado = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => BackupRestoreSheet(
+        resumoPlantas: _horta.plantasAtivas.length,
+        resumoDiario: _diarioController.registros.length,
+        resumoFavoritos: _catalogoController.favoritos.length,
+        onCriarBackupJson: _criarJsonBackup,
+        onRestaurarJson: _restaurarDeJson,
+      ),
+    );
+    if (restaurado == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Backup restaurado com sucesso!')),
+      );
+    }
   }
 
   // Navega para a página de escaneamento de folhas/plantas
@@ -329,6 +426,7 @@ class _GardenShellState extends State<GardenShell> {
               onOpenCalendar: _abrirCalendario,
               onOpenReminders: _abrirLembretes,
               onOpenCalculator: _abrirCalculadora,
+              onOpenBackup: _abrirBackup,
             ),
           ),
         ];

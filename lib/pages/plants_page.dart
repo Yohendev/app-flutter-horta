@@ -25,8 +25,19 @@ class PlantsPage extends StatefulWidget {
   State<PlantsPage> createState() => _PlantsPageState();
 }
 
+enum _FiltroCultivo {
+  todas('Todas'),
+  precisaCuidado('Precisa de cuidado'),
+  saudaveis('Saudáveis'),
+  comDeficiencia('Com deficiência');
+
+  const _FiltroCultivo(this.label);
+  final String label;
+}
+
 class _PlantsPageState extends State<PlantsPage> {
   final _busca = TextEditingController();
+  _FiltroCultivo _filtro = _FiltroCultivo.todas;
 
   @override
   void dispose() {
@@ -47,10 +58,20 @@ class _PlantsPageState extends State<PlantsPage> {
       final hortalica = widget.catalogoController.hortalicaPorId(
         planta.especie.catalogoId,
       );
-      if (consulta.isEmpty ||
-          _normalizarNome(planta.apelido).contains(consulta) ||
-          _normalizarNome(hortalica?.nome ?? planta.especie.nomePopular)
-              .contains(consulta)) {
+      final casaFiltro = switch (_filtro) {
+        _FiltroCultivo.todas => true,
+        _FiltroCultivo.precisaCuidado =>
+          planta.estado == EstadoPlanta.precisaDeCuidado,
+        _FiltroCultivo.saudaveis => planta.estado == EstadoPlanta.saudavel,
+        _FiltroCultivo.comDeficiencia =>
+          planta.estado == EstadoPlanta.comDeficiencia ||
+              planta.estado == EstadoPlanta.emRecuperacao,
+      };
+      if (casaFiltro &&
+          (consulta.isEmpty ||
+              _normalizarNome(planta.apelido).contains(consulta) ||
+              _normalizarNome(hortalica?.nome ?? planta.especie.nomePopular)
+                  .contains(consulta))) {
         plantas.add((planta, hortalica));
       }
     }
@@ -67,7 +88,7 @@ class _PlantsPageState extends State<PlantsPage> {
           'Acompanhe a saúde da sua horta.',
           style: TextStyle(color: Color(0xFF718078)),
         ),
-        const SizedBox(height: 23),
+        const SizedBox(height: 12),
         TextField(
           controller: _busca,
           onChanged: (_) => setState(() {}),
@@ -90,7 +111,28 @@ class _PlantsPageState extends State<PlantsPage> {
             ),
           ),
         ),
-        const SizedBox(height: 25),
+        const SizedBox(height: 8),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: _FiltroCultivo.values
+                .map(
+                  (f) => Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: ChoiceChip(
+                      visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      label: Text(f.label, style: const TextStyle(fontSize: 12)),
+                      selected: _filtro == f,
+                      selectedColor: const Color(0xFFEAF3E5),
+                      onSelected: (_) => setState(() => _filtro = f),
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+        const SizedBox(height: 10),
         _AddPlantCard(onTap: widget.onOpenHome),
         TextButton(
           onPressed: widget.onAddCustomPlant,
@@ -99,7 +141,7 @@ class _PlantsPageState extends State<PlantsPage> {
         const SizedBox(height: 13),
         if (plantas.isEmpty) ...[
           Text(
-            consulta.isEmpty
+            consulta.isEmpty && _filtro == _FiltroCultivo.todas
                 ? 'Nenhuma planta no cultivo ativo.'
                 : 'Nenhuma planta encontrada.',
           ),
