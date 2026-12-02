@@ -14,6 +14,7 @@ class HomePage extends StatelessWidget {
     required this.onLight,
     required this.catalogoController,
     required this.onOpenCatalog,
+    this.onOpenCalendar,
   });
 
   final Planta planta;
@@ -26,6 +27,7 @@ class HomePage extends StatelessWidget {
   final VoidCallback onLight;
   final CatalogoController catalogoController;
   final AbrirFichaCatalogo onOpenCatalog;
+  final VoidCallback? onOpenCalendar;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +81,11 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 25),
-              _SectionHeader(title: 'Cuidados de hoje', action: 'Calendário', onAction: () {}),
+              _SectionHeader(
+                title: 'Cuidados de hoje',
+                action: 'Calendário',
+                onAction: onOpenCalendar ?? () {},
+              ),
               const SizedBox(height: 13),
               _CareTask(
                 done: watered,

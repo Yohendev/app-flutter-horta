@@ -6,10 +6,12 @@ class ProfilePage extends StatelessWidget {
     super.key,
     required this.jardineiro,
     required this.plantasAtivas,
+    this.onOpenCalendar,
   });
 
   final Jardineiro jardineiro;
   final int plantasAtivas;
+  final VoidCallback? onOpenCalendar;
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -42,7 +44,11 @@ class ProfilePage extends StatelessWidget {
       ),
       const SizedBox(height: 10),
       const _ProfileOption(icon: Icons.notifications_none_rounded, label: 'Lembretes de cuidado'),
-      const _ProfileOption(icon: Icons.calendar_month_outlined, label: 'Meu calendário'),
+      _ProfileOption(
+        icon: Icons.calendar_month_outlined,
+        label: 'Meu calendário',
+        onTap: onOpenCalendar,
+      ),
       const _ProfileOption(icon: Icons.settings_outlined, label: 'Configurações'),
     ],
   );
@@ -62,11 +68,10 @@ class _ProfileStatRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
     ),
     child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _Stat(value: '$plantasAtivas', label: 'Plantas ativas'),
-        const _Stat(value: '12', label: 'Dias cultivando'),
-        const _Stat(value: '3', label: 'Guias lidos'),
+        Expanded(child: _Stat(value: '$plantasAtivas', label: 'Plantas ativas')),
+        const Expanded(child: _Stat(value: '12', label: 'Dias cultivando')),
+        const Expanded(child: _Stat(value: '3', label: 'Guias lidos')),
       ],
     ),
   );
@@ -85,34 +90,48 @@ class _Stat extends StatelessWidget {
         value,
         style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: _sage),
       ),
-      Text(label, style: const TextStyle(fontSize: 10, color: Color(0xFF718078))),
+      Text(
+        label,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 10, color: Color(0xFF718078)),
+      ),
     ],
   );
 }
 
 class _ProfileOption extends StatelessWidget {
-  const _ProfileOption({required this.icon, required this.label});
+  const _ProfileOption({required this.icon, required this.label, this.onTap});
 
   final IconData icon;
   final String label;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(bottom: 9),
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-    decoration: BoxDecoration(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 9),
+    child: Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(17),
-    ),
-    child: Row(
-      children: [
-        Icon(icon, color: _sage),
-        const SizedBox(width: 13),
-        Expanded(
-          child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(17),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: Row(
+            children: [
+              Icon(icon, color: _sage),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFF9BA49D)),
+            ],
+          ),
         ),
-        const Icon(Icons.chevron_right_rounded, color: Color(0xFF9BA49D)),
-      ],
+      ),
     ),
   );
 }

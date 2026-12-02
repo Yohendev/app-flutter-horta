@@ -12,6 +12,7 @@ class GardenShell extends StatefulWidget {
 class _GardenShellState extends State<GardenShell> {
   int _currentIndex = 0;
   final CatalogoController _catalogoController = CatalogoController();
+  final DiarioController _diarioController = DiarioController();
   late final _jardineiro = Jardineiro(
     nome: 'Júlia Martins',
     email: 'julia@example.com',
@@ -26,6 +27,7 @@ class _GardenShellState extends State<GardenShell> {
   @override
   void dispose() {
     _catalogoController.dispose();
+    _diarioController.dispose();
     super.dispose();
   }
 
@@ -41,6 +43,9 @@ class _GardenShellState extends State<GardenShell> {
       especie: alface,
     );
     _catalogoController.marcarEmCultivo(hortalica.id);
+    if (_plantaEmDestaque != null) {
+      _diarioController.inicializarExemplosSeVazio(_plantaEmDestaque!);
+    }
   }
 
   EspeciePlanta _especieDoCatalogo(HortalicaCatalogo hortalica) =>
@@ -101,7 +106,17 @@ class _GardenShellState extends State<GardenShell> {
 
   void _atualizarCuidado(TarefaCuidado tarefa, bool concluida) {
     if (concluida) {
-      tarefa.concluir(DateTime.now());
+      final agora = DateTime.now();
+      tarefa.concluir(agora);
+      if (tarefa.tipo == TipoCuidado.rega) {
+        _diarioController.adicionar(
+          plantaId: tarefa.planta.id,
+          plantaNome: tarefa.planta.apelido,
+          tipo: TipoRegistroDiario.rega,
+          data: agora,
+          notas: 'Rega concluída pelo painel de cuidados.',
+        );
+      }
     } else {
       tarefa.reabrir();
     }
@@ -109,6 +124,20 @@ class _GardenShellState extends State<GardenShell> {
     setState(() {
       _plantaEmDestaque = tarefa.planta;
     });
+  }
+
+  Future<void> _abrirCalendario({Planta? planta}) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CalendarPage(
+          plantas: _horta.plantasAtivas.toList(),
+          diarioController: _diarioController,
+          catalogoController: _catalogoController,
+          plantaInicial: planta,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
   }
 
   // Navega para a página de escaneamento de folhas/plantas
@@ -146,6 +175,7 @@ class _GardenShellState extends State<GardenShell> {
             hortalica: _catalogoController.hortalicaPorId(
               planta.especie.catalogoId,
             ),
+            onOpenCalendar: () => _abrirCalendario(planta: planta),
           ),
         ),
       ),
@@ -177,6 +207,7 @@ class _GardenShellState extends State<GardenShell> {
           _atualizarCuidado(luz, luz.status == StatusTarefa.pendente),
       catalogoController: _catalogoController,
       onOpenCatalog: _abrirFichaCatalogo,
+      onOpenCalendar: _abrirCalendario,
     );
   }
 
@@ -216,7 +247,11 @@ class _GardenShellState extends State<GardenShell> {
         onOpenCatalogo: _abrirFichaCatalogo,
       ),
       const CareGuidePage(),
-      ProfilePage(jardineiro: _jardineiro, plantasAtivas: plantas.length),
+      ProfilePage(
+        jardineiro: _jardineiro,
+        plantasAtivas: plantas.length,
+        onOpenCalendar: _abrirCalendario,
+      ),
     ];
 
     return Scaffold(

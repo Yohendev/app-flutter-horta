@@ -3,6 +3,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart'; // importanto .env.example
 
 import 'controllers/catalogo_controller.dart';
+import 'controllers/diario_controller.dart';
 import 'data/conteudo_guia.dart';
 import 'modelos/hortalica_catalogo.dart';
 import 'modelos/conteudo_guia.dart';
@@ -23,6 +24,7 @@ part 'pages/care_guide_page.dart';
 part 'pages/profile_page.dart';
 part 'pages/plant_detail_page.dart';
 part 'pages/scanner_page.dart';
+part 'pages/calendar_page.dart';
 
 const _yellow = Color(0xFFFFE04E);
 const _sage = Color(0xFF97BA7F);

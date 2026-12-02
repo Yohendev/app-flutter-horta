@@ -8,12 +8,14 @@ class PlantDetailPage extends StatefulWidget {
     required this.rega,
     required this.onWaterChanged,
     required this.hortalica,
+    this.onOpenCalendar,
   });
 
   final Planta planta;
   final TarefaCuidado rega;
   final ValueChanged<bool> onWaterChanged;
   final HortalicaCatalogo? hortalica;
+  final VoidCallback? onOpenCalendar;
 
   @override
   State<PlantDetailPage> createState() => _PlantDetailPageState();
@@ -104,6 +106,13 @@ class _PlantDetailPageState extends State<PlantDetailPage> {
                   onTap: () => Navigator.pop(context),
                 ),
                 const Spacer(),
+                if (widget.onOpenCalendar != null) ...[
+                  _RoundIconButton(
+                    icon: Icons.calendar_month_outlined,
+                    onTap: widget.onOpenCalendar!,
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 if (widget.planta.podeArquivar)
                   PopupMenuButton<VoidCallback>(
                     tooltip: 'Opções da planta',
